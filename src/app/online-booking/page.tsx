@@ -76,6 +76,7 @@ export default function OnlineBookingPage() {
     setIsLoading(true);
     // Simulate API call
     setTimeout(() => {
+      localStorage.setItem('applicantName', formData.name);
       toast({ title: "Application Submitted!", description: "Your booking request has been submitted. You will be notified about the lucky draw results." });
       router.push('/dashboard');
     }, 1000);

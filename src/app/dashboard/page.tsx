@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -23,10 +23,19 @@ const SidebarLink = ({ href, children, isActive, onClick }: { href: string; chil
 
 export default function DashboardPage() {
     const [activeLink, setActiveLink] = useState('/dashboard');
+    const [applicantName, setApplicantName] = useState('');
     const router = useRouter();
+
+    useEffect(() => {
+        const name = localStorage.getItem('applicantName');
+        if (name) {
+            setApplicantName(name);
+        }
+    }, []);
 
     const handleLogout = () => {
         // Clear session/local storage
+        localStorage.removeItem('applicantName');
         router.push('/');
     };
     
@@ -48,7 +57,7 @@ export default function DashboardPage() {
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
                                 <UserCircle />
-                                <span>Yashpalsinh Vaghela</span>
+                                <span>{applicantName || "Applicant"}</span>
                             </div>
                             <Button variant="ghost" size="sm" onClick={handleLogout} className="hover:bg-white/20">
                                 <LogOut className="mr-2 h-4 w-4" />
