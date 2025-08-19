@@ -139,7 +139,7 @@ export default function OnlineBookingPage() {
             </CardContent>
             <CardFooter className="flex flex-col gap-4">
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Verifying..." : "Submit Application"}
+                {isLoading ? "Verifying..." : "Verify & Submit"}
                 <KeyRound />
               </Button>
               <Button variant="link" size="sm" onClick={() => setStep('details')}>
