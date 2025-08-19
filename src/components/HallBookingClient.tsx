@@ -1,19 +1,31 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
-import { halls, hallCategories, bookings as mockBookings, type Hall } from '@/lib/halls';
+import { halls, hallCategories, bookings as mockBookings, type Hall, type Booking, shifts } from '@/lib/halls';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from './ui/button';
 import BookingDialog from './BookingDialog';
-import { addMonths, subMonths, format, getDaysInMonth, startOfMonth, getDay, isBefore, startOfDay, isEqual } from 'date-fns';
-import { ChevronLeft, ChevronRight, Users, MapPin, Building } from 'lucide-react';
-import Image from 'next/image';
+import { addMonths, subMonths, format, set } from 'date-fns';
+import { Search } from 'lucide-react';
+import HallCalendar from './HallCalendar';
+
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: 5 }, (_, i) => (currentYear + i).toString());
+const months = Array.from({ length: 12 }, (_, i) => ({ value: (i + 1).toString(), label: format(new Date(currentYear, i), 'MMMM') }));
+
 
 export default function HallBookingClient() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [selectedHallId, setSelectedHallId] = useState<string>("All");
+  const [showCalendar, setShowCalendar] = useState(false);
+
+  const [selectedCategory, setSelectedCategory] = useState<string>(hallCategories[0]);
+  const [availableHalls, setAvailableHalls] = useState<Hall[]>([]);
+  const [selectedHallId, setSelectedHallId] = useState<string | undefined>(undefined);
+  
+  const [selectedMonth, setSelectedMonth] = useState<string>((new Date().getMonth() + 1).toString());
+  const [selectedYear, setSelectedYear] = useState<string>(currentYear.toString());
+
   const [currentDate, setCurrentDate] = useState(new Date());
   
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -23,19 +35,36 @@ export default function HallBookingClient() {
     setIsLoggedIn(!!localStorage.getItem('amc-hall-token'));
   }, []);
 
-  const filteredHalls = useMemo(() => {
-    let hallsToShow = halls;
-    if (selectedCategory !== "All") {
-      hallsToShow = hallsToShow.filter(h => h.category === selectedCategory);
+  useEffect(() => {
+    const hallsInCat = halls.filter(h => h.category === selectedCategory);
+    setAvailableHalls(hallsInCat);
+    if (hallsInCat.length > 0) {
+      setSelectedHallId(hallsInCat[0].id);
+    } else {
+      setSelectedHallId(undefined);
     }
-    if (selectedHallId !== "All") {
-      hallsToShow = hallsToShow.filter(h => h.id === selectedHallId);
+  }, [selectedCategory]);
+
+  const handleSearch = () => {
+    if (selectedHallId && selectedMonth && selectedYear) {
+      setCurrentDate(set(new Date(), { year: parseInt(selectedYear), month: parseInt(selectedMonth) - 1, date: 1 }));
+      setShowCalendar(true);
+    } else {
+      alert("Please select category, hall, month, and year.");
     }
-    return hallsToShow;
-  }, [selectedCategory, selectedHallId]);
+  };
+  
+  const selectedHall = useMemo(() => {
+    return halls.find(h => h.id === selectedHallId);
+  }, [selectedHallId]);
 
   const handleMonthChange = (direction: 'next' | 'prev') => {
-    setCurrentDate(prevDate => direction === 'next' ? addMonths(prevDate, 1) : subMonths(prevDate, 1));
+    setCurrentDate(prevDate => {
+      const newDate = direction === 'next' ? addMonths(prevDate, 1) : subMonths(prevDate, 1);
+      setSelectedYear(newDate.getFullYear().toString());
+      setSelectedMonth((newDate.getMonth() + 1).toString());
+      return newDate;
+    });
   };
 
   const handleBookingClick = (hall: Hall, date: Date) => {
@@ -47,116 +76,89 @@ export default function HallBookingClient() {
     setIsDialogOpen(true);
   };
   
-  const Calendar = ({ hall }: { hall: Hall }) => {
-    const daysInMonth = getDaysInMonth(currentDate);
-    const monthStart = startOfMonth(currentDate);
-    const startDayOfWeek = getDay(monthStart); // 0 for Sunday, 1 for Monday, etc.
-
-    const today = startOfDay(new Date());
-
-    const days = Array.from({ length: daysInMonth }, (_, i) => new Date(currentDate.getFullYear(), currentDate.getMonth(), i + 1));
-    const emptyDays = Array.from({ length: startDayOfWeek });
-    const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-    return (
-      <div className="p-4 bg-background rounded-lg shadow-inner">
-        <div className="grid grid-cols-7 gap-2 text-center text-sm font-semibold text-muted-foreground">
-          {weekDays.map(day => <div key={day}>{day}</div>)}
-        </div>
-        <div className="grid grid-cols-7 gap-2 mt-2">
-          {emptyDays.map((_, i) => <div key={`empty-${i}`} />)}
-          {days.map(day => {
-            const dayString = format(day, 'yyyy-MM-dd');
-            const dayBookings = mockBookings.filter(b => b.hallId === hall.id && b.date === dayString);
-            const isFullyBooked = dayBookings.some(b => b.shift === 'Full Day') || dayBookings.length >= 2;
-            const isPast = isBefore(day, today);
-            
-            return (
-              <Button
-                key={dayString}
-                variant="outline"
-                className={`h-16 w-full flex flex-col justify-start items-start p-2 relative transition-transform duration-200 hover:scale-105 ${isPast ? 'bg-muted/50 text-muted-foreground' : ''} ${isFullyBooked ? 'bg-destructive/20 text-destructive-foreground' : 'hover:bg-primary/10'}`}
-                onClick={() => !isPast && !isFullyBooked && handleBookingClick(hall, day)}
-                disabled={isPast || isFullyBooked}
-              >
-                <span className={`font-bold ${isEqual(day, today) ? 'text-primary' : ''}`}>{format(day, 'd')}</span>
-                 <div className="absolute bottom-1 right-1 flex gap-1">
-                    {isFullyBooked ? <span className="text-xs font-bold text-destructive">Booked</span> :
-                      dayBookings.map(b => (
-                        <div key={b.shift} className={`w-2 h-2 rounded-full ${b.shift === 'Morning' ? 'bg-yellow-400' : 'bg-blue-400'}`} title={b.shift}></div>
-                    ))}
-                 </div>
-              </Button>
-            );
-          })}
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div className="space-y-8">
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Find & Book Your Hall</CardTitle>
+          <CardTitle className="font-headline text-2xl text-center">Hall Availability Details</CardTitle>
         </CardHeader>
-        <CardContent className="grid md:grid-cols-3 gap-4">
-          <div>
-            <label className="text-sm font-medium">Category</label>
-            <Select value={selectedCategory} onValueChange={val => { setSelectedCategory(val); setSelectedHallId("All"); }}>
+        <CardContent className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div className="space-y-1">
+            <label className="text-sm font-medium">Hall Category</label>
+            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="All">All Categories</SelectItem>
                 {hallCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
-          <div>
-            <label className="text-sm font-medium">Hall</label>
-            <Select value={selectedHallId} onValueChange={setSelectedHallId} disabled={selectedCategory === 'All'}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+          <div className="space-y-1">
+            <label className="text-sm font-medium">Hall Name</label>
+            <Select value={selectedHallId} onValueChange={setSelectedHallId} disabled={!availableHalls.length}>
+              <SelectTrigger><SelectValue placeholder="Select a hall" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="All">All Halls</SelectItem>
-                {halls.filter(h => selectedCategory === 'All' || h.category === selectedCategory).map(h => <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>)}
+                {availableHalls.map(h => <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
-          <div className="flex items-end gap-2">
-            <Button variant="outline" onClick={() => handleMonthChange('prev')}><ChevronLeft /></Button>
-            <span className="text-center font-semibold text-lg flex-grow">{format(currentDate, 'MMMM yyyy')}</span>
-            <Button variant="outline" onClick={() => handleMonthChange('next')}><ChevronRight /></Button>
+          <div className="space-y-1">
+            <label className="text-sm font-medium">Month</label>
+            <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {months.map(m => <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium">Year</label>
+            <Select value={selectedYear} onValueChange={setSelectedYear}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {years.map(y => <SelectItem key={y} value={y}>{y}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button onClick={handleSearch} className="w-full">
+            <Search />
+            Search
+          </Button>
         </CardContent>
       </Card>
 
-      {filteredHalls.length > 0 ? (
-        <div className="space-y-6">
-          {filteredHalls.map(hall => (
-            <Card key={hall.id} className="overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
-              <div className="grid md:grid-cols-2">
-                <div className="relative h-64 md:h-full">
-                   <Image src={hall.image} alt={hall.name} fill style={{ objectFit: 'cover' }} data-ai-hint={hall['data-ai-hint']} />
-                </div>
-                <div className="flex flex-col">
-                  <div className="p-6">
-                    <h3 className="font-headline text-2xl text-primary">{hall.name}</h3>
-                    <div className="flex items-center gap-4 text-muted-foreground mt-2 text-sm">
-                      <span className="flex items-center gap-1"><Building /> {hall.category}</span>
-                      <span className="flex items-center gap-1"><MapPin /> {hall.location}</span>
-                      <span className="flex items-center gap-1"><Users /> {hall.capacity} Capacity</span>
-                    </div>
-                  </div>
-                  <Calendar hall={hall} />
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      ) : (
+      {showCalendar && selectedHall && (
         <Card>
-          <CardContent className="p-10 text-center text-muted-foreground">
-            No halls match your criteria.
-          </CardContent>
+            <CardContent className="p-4">
+                 <HallCalendar 
+                    hall={selectedHall}
+                    currentDate={currentDate}
+                    onMonthChange={handleMonthChange}
+                    onDateClick={handleBookingClick}
+                 />
+                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-yellow-400 border"></div>
+                        <span>Booked For One Shift</span>
+                    </div>
+                     <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-green-400 border"></div>
+                        <span>Booked For Two Shift</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-red-500 border"></div>
+                        <span>Booked For Full Day</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-gray-500 border"></div>
+                        <span>Hall Block</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-white border"></div>
+                        <span>Available</span>
+                    </div>
+                </div>
+            </CardContent>
         </Card>
       )}
 

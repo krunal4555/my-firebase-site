@@ -8,10 +8,14 @@ export type Hall = {
   'data-ai-hint': string;
 };
 
+export type Shift = 'Morning' | 'Afternoon' | 'Evening' | 'Full Day';
+export type BookingStatus = 'Booked' | 'Blocked';
+
 export type Booking = {
   hallId: string;
   date: string; // YYYY-MM-DD
-  shift: 'Morning' | 'Afternoon' | 'Full Day';
+  shifts: Shift[];
+  status: BookingStatus;
 };
 
 export const hallCategories: string[] = ['Community Hall', 'Town Hall', 'Auditorium'];
@@ -29,20 +33,21 @@ export const halls: Hall[] = [
 // Mock bookings for the current month
 const today = new Date();
 const year = today.getFullYear();
-const month = today.getMonth() + 1;
-const day = today.getDate();
+const month = today.getMonth(); // 0-indexed
 
 function formatDate(d: Date): string {
     return d.toISOString().split('T')[0];
 }
 
 export const bookings: Booking[] = [
-  { hallId: 'th-01', date: formatDate(new Date(year, month - 1, day + 3)), shift: 'Full Day' },
-  { hallId: 'ch-01', date: formatDate(new Date(year, month - 1, day + 5)), shift: 'Morning' },
-  { hallId: 'ch-01', date: formatDate(new Date(year, month - 1, day + 7)), shift: 'Afternoon' },
-  { hallId: 'au-01', date: formatDate(new Date(year, month - 1, day + 10)), shift: 'Full Day' },
-  { hallId: 'th-02', date: formatDate(new Date(year, month - 1, day + 12)), shift: 'Morning' },
-  { hallId: 'ch-02', date: formatDate(new Date(year, month - 1, day + 15)), shift: 'Afternoon' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 3)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 9)), shifts: ['Morning'], status: 'Booked' },
+  { hallId: 'ch-01', date: formatDate(new Date(year, month, 5)), shifts: ['Morning'], status: 'Booked' },
+  { hallId: 'ch-01', date: formatDate(new Date(year, month, 7)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
+  { hallId: 'au-01', date: formatDate(new Date(year, month, 10)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-02', date: formatDate(new Date(year, month, 12)), shifts: ['Morning', 'Evening'], status: 'Booked' },
+  { hallId: 'ch-02', date: formatDate(new Date(year, month, 15)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'au-02', date: formatDate(new Date(year, month, 22)), shifts: ['Afternoon'], status: 'Booked' },
 ];
 
-export const shifts = ['Morning', 'Afternoon', 'Full Day'] as const;
+export const shifts = ['Morning', 'Afternoon', 'Evening'] as const;

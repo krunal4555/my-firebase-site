@@ -19,7 +19,7 @@ interface BookingDialogProps {
 }
 
 export default function BookingDialog({ isOpen, onOpenChange, hall, date }: BookingDialogProps) {
-  const [selectedShift, setSelectedShift] = useState<(typeof shifts)[number]>('Morning');
+  const [selectedShift, setSelectedShift] = useState<(typeof shifts)[number]>(shifts[0]);
   const [otp, setOtp] = useState('');
   const [isConfirming, setIsConfirming] = useState(false);
   const { toast } = useToast();
