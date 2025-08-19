@@ -351,7 +351,7 @@ export default function HallBookingPage() {
             {/* Footer */}
             <footer className="bg-white mt-auto">
                 <div className="container mx-auto px-4 py-3 flex justify-between items-center text-xs text-gray-500">
-                    <span>2022 © Microtech IT System Pvt Ltd.</span>
+                    <span>@copyright from hallbokingsyatem 2025</span>
                     <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <ChevronUp />
                     </Button>
