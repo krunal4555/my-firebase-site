@@ -136,7 +136,7 @@ export default function HallBookingClient() {
                         <span>Booked (1 Shift)</span>
                     </div>
                      <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 bg-orange-400 border"></div>
+                        <div className="w-4 h-4 bg-green-400 border"></div>
                         <span>Booked (2 Shifts)</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ export default function HallBookingClient() {
                         <span>Booked (Full Day)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 bg-zinc-500 border"></div>
+                        <div className="w-4 h-4 bg-zinc-700 border"></div>
                         <span>Hall Blocked</span>
                     </div>
                      <div className="flex items-center gap-2">
