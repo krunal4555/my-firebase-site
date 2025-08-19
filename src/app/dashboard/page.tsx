@@ -31,6 +31,8 @@ export default function DashboardPage() {
         if (name) {
             setApplicantName(name);
         }
+        const currentPath = window.location.pathname;
+        setActiveLink(currentPath);
     }, []);
 
     const handleLogout = () => {
@@ -41,9 +43,7 @@ export default function DashboardPage() {
     
     const handleNavigation = (href: string) => {
         setActiveLink(href);
-        if (href === '/hall-availability') {
-            router.push('/');
-        }
+        router.push(href);
     };
 
     return (
@@ -70,9 +70,9 @@ export default function DashboardPage() {
 
             {/* Main Content */}
             <div className="flex-grow container mx-auto px-4 py-4">
-                <div className="flex gap-6">
+                <div className="flex flex-col md:flex-row gap-6">
                     {/* Sidebar */}
-                    <aside className="w-1/4">
+                    <aside className="w-full md:w-1/4">
                         <Card>
                             <CardHeader className="p-2 bg-gray-200">
                                 <h2 className="font-bold text-center">Hall</h2>
@@ -80,7 +80,7 @@ export default function DashboardPage() {
                             <CardContent className="p-0">
                                 <nav>
                                     <ul className="space-y-1">
-                                        <SidebarLink href="/hall-availability" isActive={activeLink === '/hall-availability'} onClick={handleNavigation}>• Hall Availability</SidebarLink>
+                                        <SidebarLink href="/" isActive={activeLink === '/'} onClick={handleNavigation}>• Hall Availability</SidebarLink>
                                         <SidebarLink href="/dashboard" isActive={activeLink === '/dashboard'} onClick={handleNavigation}>• Dashboard</SidebarLink>
                                         <SidebarLink href="/hall-booking" isActive={activeLink === '/hall-booking'} onClick={handleNavigation}>• Hall Booking</SidebarLink>
                                         <SidebarLink href="/charge-back-tracking" isActive={activeLink === '/charge-back-tracking'} onClick={handleNavigation}>• Charge Back Tracking</SidebarLink>
@@ -91,7 +91,7 @@ export default function DashboardPage() {
                     </aside>
 
                     {/* Content Area */}
-                    <main className="w-3/4">
+                    <main className="w-full md:w-3/4">
                         <div className="bg-white p-4 border rounded-md min-h-[60vh] flex items-center justify-center">
                             <div className="text-center text-gray-500">
                                 <div className="border border-gray-400 inline-block px-4 py-1">
