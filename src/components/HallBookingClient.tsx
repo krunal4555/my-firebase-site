@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
-import { halls, hallCategories, bookings as mockBookings, type Hall, type Booking, shifts } from '@/lib/halls';
+import { halls, hallCategories, type Hall } from '@/lib/halls';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from './ui/button';
 import BookingDialog from './BookingDialog';
 import { addMonths, subMonths, format, set } from 'date-fns';
@@ -69,6 +69,8 @@ export default function HallBookingClient() {
 
   const handleBookingClick = (hall: Hall, date: Date) => {
     if (!isLoggedIn) {
+      // Redirect to login, but for now we just show an alert.
+      // A router push would be better in a real app.
       alert("Please login to book a hall.");
       return;
     }
@@ -143,7 +145,7 @@ export default function HallBookingClient() {
                     </div>
                      <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-green-400 border"></div>
-                        <span>Booked For Two Shift</span>
+                        <span>Booked For Two Shifts</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-red-500 border"></div>
@@ -157,6 +159,9 @@ export default function HallBookingClient() {
                         <div className="w-4 h-4 bg-white border"></div>
                         <span>Available</span>
                     </div>
+                </div>
+                 <div className="mt-6 flex justify-center">
+                    <Button>Online Booking</Button>
                 </div>
             </CardContent>
         </Card>
