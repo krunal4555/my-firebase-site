@@ -34,9 +34,9 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
     if (dayBookings.length === 0) return { color: 'bg-white hover:bg-primary/10', status: 'Available' };
 
     const booking = dayBookings[0];
-    if (booking.status === 'Blocked') return { color: 'bg-gray-500 text-white cursor-not-allowed', status: 'Blocked'};
+    if (booking.status === 'Blocked') return { color: 'bg-zinc-500 text-white cursor-not-allowed', status: 'Blocked'};
     if (booking.shifts.includes('Full Day')) return { color: 'bg-red-500 text-white cursor-not-allowed', status: 'Booked'};
-    if (booking.shifts.length >= 2) return { color: 'bg-green-400 text-white', status: 'Booked'};
+    if (booking.shifts.length >= 2) return { color: 'bg-orange-400 text-white', status: 'Booked'};
     if (booking.shifts.length === 1) return { color: 'bg-yellow-400 text-gray-800', status: 'Booked'};
 
     return { color: 'bg-white hover:bg-primary/10', status: 'Available' };
