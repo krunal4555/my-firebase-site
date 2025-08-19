@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { halls, hallCategories, type Hall } from '@/lib/halls';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,14 +70,9 @@ export default function HallBookingClient() {
   };
 
   const handleBookingClick = (hall: Hall, date: Date) => {
-    if (!isLoggedIn) {
-      // Redirect to login, but for now we just show an alert.
-      // A router push would be better in a real app.
-      alert("Please login to book a hall.");
-      return;
-    }
-    setDialogData({ hall, date });
-    setIsDialogOpen(true);
+    // This can be used for quick booking if needed, or removed.
+    // For now, main booking is through the new page.
+    console.log("Date clicked:", hall, date);
   };
   
 
@@ -141,19 +138,23 @@ export default function HallBookingClient() {
                  <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-yellow-400 border"></div>
-                        <span>Booked For One Shift</span>
+                        <span>Booked (One Shift)</span>
                     </div>
                      <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-green-400 border"></div>
-                        <span>Booked For Two Shifts</span>
+                        <span>Booked (Two Shifts)</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-red-500 border"></div>
-                        <span>Booked For Full Day</span>
+                        <span>Booked (Full Day)</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-gray-500 border"></div>
-                        <span>Hall Block</span>
+                        <span>Hall Blocked</span>
+                    </div>
+                     <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-gray-200 border"></div>
+                        <span>Past Date</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-white border"></div>
@@ -161,7 +162,9 @@ export default function HallBookingClient() {
                     </div>
                 </div>
                  <div className="mt-6 flex justify-center">
-                    <Button>Online Booking</Button>
+                    <Button asChild>
+                        <Link href="/online-booking">Online Booking</Link>
+                    </Button>
                 </div>
             </CardContent>
         </Card>

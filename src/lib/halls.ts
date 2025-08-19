@@ -1,3 +1,4 @@
+
 export type Hall = {
   id: string;
   name: string;
@@ -6,10 +7,11 @@ export type Hall = {
   location: string;
   image: string;
   'data-ai-hint': string;
+  price: number;
 };
 
 export type Shift = 'Morning' | 'Afternoon' | 'Evening' | 'Full Day';
-export type BookingStatus = 'Booked' | 'Blocked';
+export type BookingStatus = 'Booked' | 'Blocked' | 'Available';
 
 export type Booking = {
   hallId: string;
@@ -21,13 +23,13 @@ export type Booking = {
 export const hallCategories: string[] = ['Community Hall', 'Town Hall', 'Auditorium'];
 
 export const halls: Hall[] = [
-  { id: 'th-01', name: 'Tagore Memorial Hall', category: 'Town Hall', capacity: 800, location: 'Paldi', image: 'https://placehold.co/600x400', 'data-ai-hint': 'theater stage' },
-  { id: 'th-02', name: 'Dinesh Hall', category: 'Town Hall', capacity: 700, location: 'Ashram Road', image: 'https://placehold.co/600x400', 'data-ai-hint': 'conference event' },
-  { id: 'ch-01', name: 'Naranpura Community Hall', category: 'Community Hall', capacity: 300, location: 'Naranpura', image: 'https://placehold.co/600x400', 'data-ai-hint': 'community gathering' },
-  { id: 'ch-02', name: 'Maninagar Community Hall', category: 'Community Hall', capacity: 400, location: 'Maninagar', image: 'https://placehold.co/600x400', 'data-ai-hint': 'wedding reception' },
-  { id: 'au-01', name: 'Pritamnagar Auditorium', category: 'Auditorium', capacity: 500, location: 'Ellisbridge', image: 'https://placehold.co/600x400', 'data-ai-hint': 'performance seats' },
-  { id: 'au-02', name: 'Vastrapur Amphitheatre', category: 'Auditorium', capacity: 1000, location: 'Vastrapur', image: 'https://placehold.co/600x400', 'data-ai-hint': 'outdoor concert' },
-  { id: 'ch-03', name: 'Bodakdev Community Hall', category: 'Community Hall', capacity: 250, location: 'Bodakdev', image: 'https://placehold.co/600x400', 'data-ai-hint': 'small party' },
+  { id: 'th-01', name: 'Tagore Memorial Hall', category: 'Town Hall', capacity: 800, location: 'Paldi', image: 'https://placehold.co/600x400', 'data-ai-hint': 'theater stage', price: 15000 },
+  { id: 'th-02', name: 'Dinesh Hall', category: 'Town Hall', capacity: 700, location: 'Ashram Road', image: 'https://placehold.co/600x400', 'data-ai-hint': 'conference event', price: 12000 },
+  { id: 'ch-01', name: 'Naranpura Community Hall', category: 'Community Hall', capacity: 300, location: 'Naranpura', image: 'https://placehold.co/600x400', 'data-ai-hint': 'community gathering', price: 5000 },
+  { id: 'ch-02', name: 'Maninagar Community Hall', category: 'Community Hall', capacity: 400, location: 'Maninagar', image: 'https://placehold.co/600x400', 'data-ai-hint': 'wedding reception', price: 6000 },
+  { id: 'au-01', name: 'Pritamnagar Auditorium', category: 'Auditorium', capacity: 500, location: 'Ellisbridge', image: 'https://placehold.co/600x400', 'data-ai-hint': 'performance seats', price: 9000 },
+  { id: 'au-02', name: 'Vastrapur Amphitheatre', category: 'Auditorium', capacity: 1000, location: 'Vastrapur', image: 'https://placehold.co/600x400', 'data-ai-hint': 'outdoor concert', price: 20000 },
+  { id: 'ch-03', name: 'Bodakdev Community Hall', category: 'Community Hall', capacity: 250, location: 'Bodakdev', image: 'https://placehold.co/600x400', 'data-ai-hint': 'small party', price: 4500 },
 ];
 
 // Mock bookings for the current month

@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,11 +71,17 @@ export default function LoginPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex flex-col gap-2">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Sending..." : "Send OTP"}
                 <ArrowRight />
               </Button>
+               <p className="text-xs text-center text-muted-foreground">
+                For booking, proceed to the{' '}
+                <Button variant="link" asChild className="p-0 h-auto">
+                    <Link href="/online-booking">Online Booking page</Link>
+                </Button>.
+              </p>
             </CardFooter>
           </form>
         ) : (
