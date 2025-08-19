@@ -74,7 +74,7 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
               onClick={() => !isDisabled && onDateClick(hall, day)}
             >
               <span className={`font-bold ${isEqual(day, today) ? 'text-primary' : ''}`}>{format(day, 'd')}</span>
-              {status === 'Available' && !isDayDisabled(day) && (
+              {status === 'Available' && !isDisabled && (
                 <div className="text-xs mt-auto">
                     <p>Available</p>
                     <p className="font-semibold">₹{hall.price.toLocaleString()}</p>

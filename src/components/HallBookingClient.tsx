@@ -7,7 +7,6 @@ import { halls, hallCategories, type Hall } from '@/lib/halls';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from './ui/button';
-import BookingDialog from './BookingDialog';
 import { addMonths, subMonths, format, set } from 'date-fns';
 import { Search } from 'lucide-react';
 import HallCalendar from './HallCalendar';
@@ -18,7 +17,6 @@ const months = Array.from({ length: 12 }, (_, i) => ({ value: (i + 1).toString()
 
 
 export default function HallBookingClient() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState<string>(hallCategories[0]);
@@ -30,13 +28,6 @@ export default function HallBookingClient() {
 
   const [currentDate, setCurrentDate] = useState(new Date());
   
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [dialogData, setDialogData] = useState<{ hall: Hall; date: Date } | null>(null);
-
-  useEffect(() => {
-    setIsLoggedIn(!!localStorage.getItem('amc-hall-token'));
-  }, []);
-
   useEffect(() => {
     const hallsInCat = halls.filter(h => h.category === selectedCategory);
     setAvailableHalls(hallsInCat);
@@ -46,6 +37,13 @@ export default function HallBookingClient() {
       setSelectedHallId(undefined);
     }
   }, [selectedCategory]);
+
+  useEffect(() => {
+    // When category changes, if there are available halls, set the first one as selected.
+    if(availableHalls.length > 0 && !availableHalls.find(h => h.id === selectedHallId)) {
+        setSelectedHallId(availableHalls[0].id);
+    }
+  }, [availableHalls, selectedHallId]);
 
   const handleSearch = () => {
     if (selectedHallId && selectedMonth && selectedYear) {
@@ -70,12 +68,9 @@ export default function HallBookingClient() {
   };
 
   const handleBookingClick = (hall: Hall, date: Date) => {
-    // This can be used for quick booking if needed, or removed.
-    // For now, main booking is through the new page.
     console.log("Date clicked:", hall, date);
   };
   
-
   return (
     <div className="space-y-8">
       <Card className="shadow-lg">
@@ -168,15 +163,6 @@ export default function HallBookingClient() {
                 </div>
             </CardContent>
         </Card>
-      )}
-
-      {dialogData && (
-        <BookingDialog
-          isOpen={isDialogOpen}
-          onOpenChange={setIsDialogOpen}
-          hall={dialogData.hall}
-          date={dialogData.date}
-        />
       )}
     </div>
   );

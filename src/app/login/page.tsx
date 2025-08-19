@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from '@/hooks/use-toast';
-import { ArrowRight, KeyRound } from 'lucide-react';
+import { ArrowRight, Building2, KeyRound } from 'lucide-react';
 
 export default function LoginPage() {
   const [step, setStep] = useState<'enter-mobile' | 'enter-otp'>('enter-mobile');
@@ -54,7 +54,10 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-2xl">
         {step === 'enter-mobile' ? (
           <form onSubmit={handleSendOtp}>
-            <CardHeader>
+            <CardHeader className="text-center">
+                <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
+                    <Building2 className="w-8 h-8 text-primary" />
+                </div>
               <CardTitle className="font-headline text-2xl">Login</CardTitle>
               <CardDescription>Enter your mobile number to receive an OTP.</CardDescription>
             </CardHeader>
@@ -86,7 +89,10 @@ export default function LoginPage() {
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp}>
-            <CardHeader>
+            <CardHeader className="text-center">
+                 <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
+                    <Building2 className="w-8 h-8 text-primary" />
+                </div>
               <CardTitle className="font-headline text-2xl">Verify OTP</CardTitle>
               <CardDescription>Enter the 6-digit OTP sent to +91 {mobile}.</CardDescription>
             </CardHeader>
