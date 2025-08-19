@@ -35,9 +35,9 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
 
     const booking = dayBookings[0];
     if (booking.status === 'Blocked') return { color: 'bg-zinc-500 text-white cursor-not-allowed', status: 'Blocked'};
-    if (booking.shifts.includes('Full Day')) return { color: 'bg-red-500 text-white cursor-not-allowed', status: 'Booked'};
-    if (booking.shifts.length >= 2) return { color: 'bg-orange-400 text-white', status: 'Booked'};
-    if (booking.shifts.length === 1) return { color: 'bg-yellow-400 text-gray-800', status: 'Booked'};
+    if (booking.shifts.includes('Full Day') || booking.shifts.length >= 3) return { color: 'bg-red-500 text-white cursor-not-allowed', status: 'Booked'};
+    if (booking.shifts.length === 2) return { color: 'bg-orange-400 text-white', status: 'Booked (2 shifts)'};
+    if (booking.shifts.length === 1) return { color: 'bg-yellow-400 text-gray-800', status: 'Booked (1 shift)'};
 
     return { color: 'bg-white hover:bg-primary/10', status: 'Available' };
   };
@@ -47,7 +47,7 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
      const dayBooking = mockBookings.find(b => b.hallId === hall.id && b.date === dayString);
      const isPast = isBefore(day, today);
      const isBlocked = dayBooking?.status === 'Blocked';
-     const isFullDay = dayBooking?.shifts.includes('Full Day');
+     const isFullDay = dayBooking?.shifts.includes('Full Day') || (dayBooking?.shifts.length ?? 0) >= 3;
 
      return isPast || isBlocked || isFullDay;
   }

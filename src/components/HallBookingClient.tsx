@@ -133,11 +133,11 @@ export default function HallBookingClient() {
                  <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-yellow-400 border"></div>
-                        <span>Booked (One Shift)</span>
+                        <span>Booked (1 Shift)</span>
                     </div>
                      <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-orange-400 border"></div>
-                        <span>Booked (Two Shifts)</span>
+                        <span>Booked (2 Shifts)</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="w-4 h-4 bg-red-500 border"></div>
