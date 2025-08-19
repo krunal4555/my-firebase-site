@@ -339,8 +339,10 @@ export default function HallBookingPage() {
                             </CardContent>
                         </Card>
                         <div className="flex justify-end space-x-4">
-                             <Button variant="outline" className="bg-yellow-500 text-white hover:bg-yellow-600">Reset</Button>
-                             <Button variant="outline" className="bg-red-600 text-white hover:bg-red-700">Close</Button>
+                            <Button variant="outline">Save as Draft</Button>
+                            <Button className="bg-green-600 hover:bg-green-700 text-white">Done</Button>
+                            <Button variant="outline" className="bg-yellow-500 text-white hover:bg-yellow-600">Reset</Button>
+                            <Button variant="outline" className="bg-red-600 text-white hover:bg-red-700">Close</Button>
                         </div>
                     </main>
                 </div>

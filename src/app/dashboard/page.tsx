@@ -3,10 +3,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronUp, UserCircle, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
 
 const SidebarLink = ({ href, children, isActive, onClick }: { href: string; children: React.ReactNode; isActive: boolean; onClick: (href: string) => void }) => (
     <li>
@@ -24,12 +26,14 @@ const SidebarLink = ({ href, children, isActive, onClick }: { href: string; chil
 export default function DashboardPage() {
     const [activeLink, setActiveLink] = useState('/dashboard');
     const [applicantName, setApplicantName] = useState('');
+    const [hasBooking, setHasBooking] = useState(false);
     const router = useRouter();
 
     useEffect(() => {
         const name = localStorage.getItem('applicantName');
         if (name) {
             setApplicantName(name);
+            setHasBooking(true); // Simulate finding a booking
         }
         const currentPath = window.location.pathname;
         setActiveLink(currentPath);
@@ -92,13 +96,42 @@ export default function DashboardPage() {
 
                     {/* Content Area */}
                     <main className="w-full md:w-3/4">
-                        <div className="bg-white p-4 border rounded-md min-h-[60vh] flex items-center justify-center">
-                            <div className="text-center text-gray-500">
-                                <div className="border border-gray-400 inline-block px-4 py-1">
-                                    No Booking Details Available
-                                </div>
-                            </div>
-                        </div>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Booking Details</CardTitle>
+                                <CardDescription>Your recent booking applications.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                {hasBooking ? (
+                                     <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Application No</TableHead>
+                                                <TableHead>Hall Name</TableHead>
+                                                <TableHead>Booking Date</TableHead>
+                                                <TableHead>Shift</TableHead>
+                                                <TableHead>Status</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            <TableRow>
+                                                <TableCell>AMC001234</TableCell>
+                                                <TableCell>Dr. Shyama Prasad Mukherjee Auditorium</TableCell>
+                                                <TableCell>31/Aug/2025</TableCell>
+                                                <TableCell>Shift-1 (8AM-12PM)</TableCell>
+                                                <TableCell><Badge>In Draw</Badge></TableCell>
+                                            </TableRow>
+                                        </TableBody>
+                                    </Table>
+                                ) : (
+                                    <div className="min-h-[40vh] flex items-center justify-center">
+                                        <div className="text-center text-gray-500 border border-gray-400 inline-block px-4 py-1">
+                                            No Booking Details Available
+                                        </div>
+                                    </div>
+                                )}
+                            </CardContent>
+                        </Card>
                     </main>
                 </div>
             </div>
