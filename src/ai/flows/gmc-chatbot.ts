@@ -14,13 +14,11 @@ export async function gmcChatbot(query: string): Promise<string> {
 
 const prompt = ai.definePrompt({
   name: 'gmcChatbotPrompt',
-  input: {schema: z.string()},
-  output: {schema: z.string()},
   prompt: `You are an AI assistant for the Gandhinagar Municipal Corporation (GMC). Your role is to provide helpful and accurate information about GMC's services.
 
   Answer the user's query based on publicly available information about GMC services. Be friendly, concise, and professional.
 
-  User Query: {{{input}}}`,
+  User Query: {{{query}}}`,
 });
 
 const gmcChatbotFlow = ai.defineFlow(
@@ -30,7 +28,7 @@ const gmcChatbotFlow = ai.defineFlow(
     outputSchema: z.string(),
   },
   async (query) => {
-    const {output} = await prompt(query);
+    const {output} = await prompt({query});
     return output!;
   }
 );
