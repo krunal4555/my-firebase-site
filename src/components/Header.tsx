@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Building2, Lightbulb, UserCircle } from 'lucide-react';
+import { Building2, UserCircle } from 'lucide-react';
 
 export default function Header() {
   return (
@@ -18,10 +18,6 @@ export default function Header() {
           </div>
         </Link>
         <nav className="flex items-center gap-4">
-            <Link href="/ai-suggestion" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-                <Lightbulb className="w-4 h-4" />
-                <span>AI Suggestion</span>
-            </Link>
              <Link href="/login" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
                 <UserCircle className="w-4 h-4" />
                 <span>Login</span>
