@@ -132,8 +132,8 @@ export default function HallBookingClient() {
             <CardContent className="p-4 space-y-4">
                  <div className="border rounded-lg p-2 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
                     <LegendItem colorClass="bg-green-500" label="All Slots Available" />
-                    <LegendItem colorClass="bg-yellow-500" label="Filling Fast" />
-                    <LegendItem colorClass="bg-red-500" label="Booked" />
+                    <LegendItem colorClass="bg-yellow-400" label="Filling Fast" />
+                    <LegendItem colorClass="bg-red-600" label="Booked" />
                     <LegendItem colorClass="bg-gray-400" label="Blocked" />
                     <LegendItem colorClass="bg-gray-200" label="Past Date" />
                  </div>

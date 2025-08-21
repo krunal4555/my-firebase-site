@@ -34,9 +34,9 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
     
     switch (dayBooking.status) {
         case 'Booked':
-            return { className: 'bg-red-500 text-white', isDisabled: true };
+            return { className: 'bg-red-600 text-white', isDisabled: true };
         case 'Pending':
-            return { className: 'bg-yellow-500 text-white', isDisabled: false };
+            return { className: 'bg-yellow-400 text-gray-800', isDisabled: false };
         case 'Blocked':
             return { className: 'bg-gray-400 text-white', isDisabled: true };
         default:
