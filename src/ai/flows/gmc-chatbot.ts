@@ -31,7 +31,7 @@ const gmcChatbotFlow = ai.defineFlow(
     outputSchema: z.string(),
   },
   async (query) => {
-    const {output} = await prompt({query});
+    const {output} = await prompt({query: query});
     return output!;
   }
 );
