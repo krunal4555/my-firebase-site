@@ -130,32 +130,6 @@ export default function HallBookingClient() {
                     onMonthChange={handleMonthChange}
                     onDateClick={handleBookingClick}
                  />
-                 <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-yellow-400 border"></div>
-                        <span>Booked (1 Shift)</span>
-                    </div>
-                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-green-400 border"></div>
-                        <span>Booked (2 Shifts)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-red-500 border"></div>
-                        <span>Fully Booked</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-zinc-700 border"></div>
-                        <span>Hall Blocked</span>
-                    </div>
-                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-gray-200 border"></div>
-                        <span>Past Date</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-white border"></div>
-                        <span>Available</span>
-                    </div>
-                </div>
                  <div className="mt-6 flex justify-center">
                     <Button asChild size="lg">
                         <Link href="/online-booking">Proceed to Online Booking</Link>
