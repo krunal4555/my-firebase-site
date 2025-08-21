@@ -51,8 +51,12 @@ export const bookings: Booking[] = [
   { hallId: 'th-01', date: formatDate(new Date(year, month, 4)), shifts: ['Afternoon', 'Evening'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 9)), shifts: ['Morning'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 18)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 22)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 23)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 24)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 25)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 30)), shifts: ['Morning'], status: 'Pending' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 31)), shifts: ['Morning', 'Afternoon'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, nextMonth, 5)), shifts: ['Evening'], status: 'Booked' },
 
 
