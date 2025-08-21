@@ -26,22 +26,22 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
   
   const getBookingStatus = (day: Date): { className: string; isDisabled: boolean } => {
     const dayString = format(day, 'yyyy-MM-dd');
-    const dayBookings = mockBookings.filter(b => b.hallId === hall.id && b.date === dayString);
+    const dayBooking = mockBookings.find(b => b.hallId === hall.id && b.date === dayString);
     const isPast = isBefore(day, today);
 
-    if (isPast) return { className: 'bg-gray-200 text-gray-400 cursor-not-allowed', isDisabled: true };
+    if (isPast) return { className: 'bg-gray-200 text-gray-400', isDisabled: true };
+    if (!dayBooking) return { className: 'bg-green-500 text-white', isDisabled: false };
     
-    // Default available
-    let status = { className: 'bg-green-500 text-white cursor-pointer hover:bg-green-600', isDisabled: false };
-
-    if (dayBookings.length > 0) {
-        const booking = dayBookings[0];
-        if (booking.status === 'Blocked') status = { className: 'bg-gray-400 text-white cursor-not-allowed', isDisabled: true };
-        else if (booking.status === 'Booked') status = { className: 'bg-red-500 text-white cursor-not-allowed', isDisabled: true };
-        else if (booking.status === 'Pending') status = { className: 'bg-yellow-500 text-white cursor-pointer hover:bg-yellow-600', isDisabled: false };
+    switch (dayBooking.status) {
+        case 'Booked':
+            return { className: 'bg-red-500 text-white', isDisabled: true };
+        case 'Pending':
+            return { className: 'bg-yellow-500 text-white', isDisabled: false };
+        case 'Blocked':
+            return { className: 'bg-gray-400 text-white', isDisabled: true };
+        default:
+            return { className: 'bg-green-500 text-white', isDisabled: false };
     }
-    
-    return status;
   };
 
   const calendarDays = [];
@@ -68,7 +68,7 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
                 const { className, isDisabled } = getBookingStatus(date);
 
                 if (!isCurrentMonth) {
-                    return <div key={index} className="p-2 text-center text-gray-400">{format(date, 'd')}</div>
+                    return <div key={index} className="p-2 text-center text-gray-300">{format(date, 'd')}</div>
                 }
 
                 return (
@@ -77,7 +77,7 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
                       className={cn(
                         'p-2 text-center rounded-md transition-colors duration-150',
                          className,
-                         !isDisabled && 'cursor-pointer'
+                         !isDisabled && 'cursor-pointer hover:opacity-80'
                       )}
                       onClick={() => !isDisabled && onDateClick(hall, date)}
                     >
