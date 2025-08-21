@@ -6,8 +6,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {generate} from 'genkit/generate';
-import {z} from 'genkit/zod';
+import {z} from 'genkit';
 
 export async function gmcChatbot(query: string): Promise<string> {
   return gmcChatbotFlow(query);
@@ -20,8 +19,7 @@ const gmcChatbotFlow = ai.defineFlow(
     outputSchema: z.string(),
   },
   async (query) => {
-    const {output} = await generate({
-      model: 'googleai/gemini-2.0-flash',
+    const {output} = await ai.generate({
       prompt: `You are an AI assistant for the Gandhinagar Municipal Corporation (GMC). Your role is to provide helpful and accurate information about GMC's services.
 
       You can understand and respond in English, Gujarati, and Hindi. Please respond in the same language as the user's query.
@@ -30,6 +28,6 @@ const gmcChatbotFlow = ai.defineFlow(
 
       User Query: ${query}`,
     });
-    return output!;
+    return output()!;
   }
 );
