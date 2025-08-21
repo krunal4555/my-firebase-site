@@ -5,6 +5,7 @@ import { bookings as mockBookings, type Hall, type Booking } from '@/lib/halls';
 import { Button } from './ui/button';
 import { addMonths, subMonths, format, getDaysInMonth, startOfMonth, getDay, isBefore, startOfDay, isEqual } from 'date-fns';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface HallCalendarProps {
   hall: Hall;
@@ -24,67 +25,82 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
   const emptyDays = Array.from({ length: startDayOfWeek });
   const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  const getBookingStatus = (day: Date) => {
+  const getBookingStatus = (day: Date): { status: string; isDisabled: boolean; className?: string } => {
     const dayString = format(day, 'yyyy-MM-dd');
     const dayBookings = mockBookings.filter(b => b.hallId === hall.id && b.date === dayString);
     const isPast = isBefore(day, today);
 
-    if (isPast) return { color: 'bg-gray-200 text-gray-400 cursor-not-allowed', status: 'Past' };
+    if (isPast) return { status: 'Past', isDisabled: true, className: 'text-gray-400 bg-gray-100 cursor-not-allowed' };
     
-    if (dayBookings.length === 0) return { color: 'bg-white hover:bg-primary/10', status: 'Available' };
+    if (dayBookings.length === 0) return { status: 'Available', isDisabled: false };
 
     const booking = dayBookings[0];
-    if (booking.status === 'Blocked') return { color: 'bg-zinc-700 text-white cursor-not-allowed', status: 'Blocked'};
-    if (booking.shifts.includes('Full Day') || booking.shifts.length >= 3) return { color: 'bg-red-500 text-white cursor-not-allowed', status: 'Booked'};
-    if (booking.shifts.length === 2) return { color: 'bg-green-400 text-white', status: 'Booked (2 shifts)'};
-    if (booking.shifts.length === 1) return { color: 'bg-yellow-400 text-gray-800', status: 'Booked (1 shift)'};
+    if (booking.status === 'Blocked') return { status: 'Blocked', isDisabled: true, className: 'text-white bg-zinc-700 cursor-not-allowed' };
+    if (booking.shifts.includes('Full Day') || booking.shifts.length >= 3) return { status: 'Booked (Full Day)', isDisabled: true, className: 'text-white bg-red-500 cursor-not-allowed' };
+    if (booking.shifts.length === 2) return { status: 'Booked (2 shifts)', isDisabled: false, className: 'bg-green-100' };
+    if (booking.shifts.length === 1) return { status: 'Booked (1 shift)', isDisabled: false, className: 'bg-yellow-100' };
 
-    return { color: 'bg-white hover:bg-primary/10', status: 'Available' };
+    return { status: 'Available', isDisabled: false };
   };
 
-  const isDayDisabled = (day: Date) => {
-     const dayString = format(day, 'yyyy-MM-dd');
-     const dayBooking = mockBookings.find(b => b.hallId === hall.id && b.date === dayString);
-     const isPast = isBefore(day, today);
-     const isBlocked = dayBooking?.status === 'Blocked';
-     const isFullDay = dayBooking?.shifts.includes('Full Day') || (dayBooking?.shifts.length ?? 0) >= 3;
-
-     return isPast || isBlocked || isFullDay;
-  }
-
   return (
-    <div className="border rounded-lg">
-      <div className="flex items-center justify-between p-2 bg-gray-100 dark:bg-gray-800 rounded-t-lg">
+    <div className="border rounded-lg bg-white shadow-sm">
+      <div className="flex items-center justify-between p-3 border-b">
         <Button variant="outline" size="icon" onClick={() => onMonthChange('prev')}><ChevronLeft className="w-4 h-4" /></Button>
-        <h3 className="text-lg font-semibold">{format(currentDate, 'MMMM yyyy')}</h3>
+        <h3 className="text-xl font-bold font-headline">{format(currentDate, 'MMMM yyyy')}</h3>
         <Button variant="outline" size="icon" onClick={() => onMonthChange('next')}><ChevronRight className="w-4 h-4" /></Button>
       </div>
-      <div className="grid grid-cols-7 border-t">
-        {weekDays.map(day => <div key={day} className="text-center font-semibold text-sm p-2 border-b border-r last:border-r-0 bg-gray-50 dark:bg-gray-700">{day}</div>)}
+      <div className="grid grid-cols-7 border-b">
+        {weekDays.map(day => <div key={day} className="text-center font-semibold text-sm p-3 text-muted-foreground bg-gray-50/50">{day}</div>)}
       </div>
-      <div className="grid grid-cols-7">
-        {emptyDays.map((_, i) => <div key={`empty-${i}`} className="border-b border-r" />)}
-        {days.map((day, index) => {
-          const isDisabled = isDayDisabled(day);
-          const { color, status } = getBookingStatus(day);
+      <div className="grid grid-cols-7 grid-rows-6">
+        {emptyDays.map((_, i) => <div key={`empty-${i}`} className="border-r border-b" />)}
+        {days.map((day) => {
+          const { status, isDisabled, className } = getBookingStatus(day);
+          const isToday = isEqual(day, today);
+          
           return (
             <div
               key={format(day, 'yyyy-MM-dd')}
-              className={`h-28 p-1.5 text-left border-b border-r flex flex-col ${color} ${!isDisabled ? 'cursor-pointer' : ''}`}
+              className={cn(
+                'h-32 p-2 text-left border-b border-r flex flex-col transition-colors duration-150',
+                !isDisabled && 'cursor-pointer hover:bg-primary/5',
+                className
+              )}
               onClick={() => !isDisabled && onDateClick(hall, day)}
             >
-              <span className={`font-bold ${isEqual(day, today) ? 'text-primary' : ''}`}>{format(day, 'd')}</span>
-              {status === 'Available' && !isDisabled && (
-                <div className="text-xs mt-auto">
-                    <p>Available</p>
-                    <p className="font-semibold">₹{hall.price.toLocaleString()}</p>
-                </div>
-              )}
-               {status !== 'Available' && status !== 'Past' && (
-                <div className="text-xs mt-auto">
-                    <p>{status}</p>
-                </div>
-              )}
+              <span className={cn(
+                  'font-bold text-lg',
+                   isToday ? 'text-primary' : 'text-gray-800',
+                   status === 'Past' && 'text-gray-400'
+                )}
+              >
+                {format(day, 'd')}
+              </span>
+              <div className="mt-auto text-xs space-y-1">
+                {status === 'Available' && !isDisabled && (
+                    <div className="text-right">
+                        <p className="font-bold text-green-600">Available</p>
+                        <p className="font-semibold text-gray-700">₹{hall.price.toLocaleString()}</p>
+                    </div>
+                )}
+                {status.startsWith('Booked') && (
+                  <div className="flex items-center gap-2">
+                    <span className={cn('w-2 h-2 rounded-full', 
+                        status.includes('1 shift') && 'bg-yellow-400',
+                        status.includes('2 shifts') && 'bg-green-400',
+                        status.includes('Full Day') && 'bg-red-500'
+                    )}></span>
+                    <span className="font-medium">{status.replace('Booked ', '')}</span>
+                  </div>
+                )}
+                {status === 'Blocked' && (
+                     <div className="flex items-center gap-2">
+                        <span className='w-2 h-2 rounded-full bg-zinc-400'></span>
+                        <span className="font-medium text-white">Blocked</span>
+                    </div>
+                )}
+              </div>
             </div>
           );
         })}
