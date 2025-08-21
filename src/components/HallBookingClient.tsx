@@ -17,7 +17,7 @@ const months = Array.from({ length: 12 }, (_, i) => ({ value: (i + 1).toString()
 
 const LegendItem = ({ colorClass, label }: { colorClass: string; label: string }) => (
     <div className="flex items-center gap-2">
-        <div className={`w-5 h-5 rounded-sm ${colorClass}`}></div>
+        <div className={`w-4 h-4 rounded-sm ${colorClass}`}></div>
         <span className="text-sm text-muted-foreground">{label}</span>
     </div>
 );
@@ -129,20 +129,20 @@ export default function HallBookingClient() {
 
       {showCalendar && selectedHall && (
         <Card>
-            <CardContent className="p-4">
+            <CardContent className="p-4 space-y-4">
+                 <div className="border rounded-lg p-2 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+                    <LegendItem colorClass="bg-green-500" label="All Slots Available" />
+                    <LegendItem colorClass="bg-yellow-500" label="Filling Fast" />
+                    <LegendItem colorClass="bg-red-500" label="Booked" />
+                    <LegendItem colorClass="bg-gray-400" label="Blocked" />
+                    <LegendItem colorClass="bg-gray-200" label="Past Date" />
+                 </div>
                  <HallCalendar 
                     hall={selectedHall}
                     currentDate={currentDate}
                     onMonthChange={handleMonthChange}
                     onDateClick={handleBookingClick}
                  />
-                 <div className="mt-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
-                    <LegendItem colorClass="bg-green-200" label="Available" />
-                    <LegendItem colorClass="bg-red-600" label="Booked" />
-                    <LegendItem colorClass="bg-yellow-500" label="Pending" />
-                    <LegendItem colorClass="bg-gray-400" label="Blocked" />
-                    <LegendItem colorClass="bg-gray-200" label="Past Date" />
-                 </div>
                  <div className="mt-6 flex justify-center">
                     <Button asChild size="lg">
                         <Link href="/online-booking">Proceed to Online Booking</Link>
