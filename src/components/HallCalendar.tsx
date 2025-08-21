@@ -48,23 +48,22 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
 
   const today = startOfDay(new Date());
 
-  const weekDays = ["week", "mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  const weekDays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
   
   const getBookingStatus = (day: Date): { className: string; isDisabled: boolean } => {
     const dayString = format(day, 'yyyy-MM-dd');
     const dayBookings = mockBookings.filter(b => b.hallId === hall.id && b.date === dayString);
     const isPast = isBefore(day, today);
 
-    if (isPast) return { className: 'bg-gray-100 text-gray-400', isDisabled: true };
+    if (isPast) return { className: 'bg-gray-200 text-gray-400 cursor-not-allowed', isDisabled: true };
     
-    if (dayBookings.length === 0) return { className: 'bg-green-200 cursor-pointer hover:bg-green-300', isDisabled: false };
+    if (dayBookings.length === 0) return { className: 'bg-gray-700 text-white cursor-pointer hover:bg-gray-800', isDisabled: false };
 
     const booking = dayBookings[0];
-    if (booking.status === 'Blocked') return { className: 'bg-red-400 text-white cursor-not-allowed', isDisabled: true };
-    if (booking.shifts.includes('Full Day') || booking.shifts.length >= 3) return { className: 'bg-red-400 text-white cursor-not-allowed', isDisabled: true };
-    if (booking.shifts.length >= 1) return { className: 'bg-yellow-300 cursor-pointer hover:bg-yellow-400', isDisabled: false };
+    if (booking.status === 'Blocked' || booking.status === 'Booked') return { className: 'bg-red-600 text-white cursor-not-allowed', isDisabled: true };
+    if (booking.status === 'Pending') return { className: 'bg-yellow-500 text-white cursor-pointer hover:bg-yellow-600', isDisabled: false };
 
-    return { className: 'bg-green-200 cursor-pointer hover:bg-green-300', isDisabled: false };
+    return { className: 'bg-gray-700 text-white cursor-pointer hover:bg-gray-800', isDisabled: false };
   };
 
   const calendarDays = [];
@@ -72,16 +71,13 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
 
   for (let i = 0; i < 42; i++) {
       const date = addDays(firstDate, i);
-      if (i % 7 === 0) {
-          calendarDays.push({ type: 'week', week: getWeek(date, { weekStartsOn: 1 }) });
-      }
       calendarDays.push({ type: 'date', date });
   }
 
 
   return (
     <div className="border rounded-lg bg-white shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between p-3 bg-[#4A6D7C] text-white">
+        <div className="flex items-center justify-between p-3 bg-gray-600 text-white">
             <Button variant="ghost" size="icon" onClick={() => onMonthChange('prev')} className="hover:bg-white/20"><ChevronLeft className="w-6 h-6" /></Button>
             <h3 className="text-xl font-bold font-headline">{format(currentDate, 'MMMM yyyy')}</h3>
             <div className="flex items-center gap-2">
@@ -89,19 +85,11 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
                 <Button variant="ghost" size="icon" onClick={() => onMonthChange('next')} className="hover:bg-white/20"><ChevronRight className="w-6 h-6" /></Button>
             </div>
         </div>
-        <div className="grid grid-cols-8">
+        <div className="grid grid-cols-7 border-t border-r border-gray-300">
             {weekDays.map(day => (
-                <div key={day} className="text-center font-semibold text-sm p-2 text-muted-foreground bg-gray-50 border-b border-r capitalize">{day}</div>
+                <div key={day} className="text-center font-semibold text-sm p-2 text-gray-700 bg-gray-200 border-b border-l border-gray-300 capitalize">{day}</div>
             ))}
             {calendarDays.map((item, index) => {
-                if (item.type === 'week') {
-                    return (
-                        <div key={`week-${item.week}-${index}`} className="flex items-center justify-center border-r border-b text-sm font-medium text-gray-600 bg-gray-50">
-                            {item.week}
-                        </div>
-                    )
-                }
-
                 const day = item.date;
                 const { className, isDisabled } = getBookingStatus(day);
                 const isCurrentMonth = day.getMonth() === currentDate.getMonth();
@@ -110,8 +98,8 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
                     <div
                       key={format(day, 'yyyy-MM-dd')}
                       className={cn(
-                        'h-20 p-1 text-right border-b border-r flex flex-col transition-colors duration-150',
-                         isCurrentMonth ? className : 'bg-gray-50 cursor-not-allowed text-gray-400',
+                        'h-20 p-2 text-left border-b border-l border-gray-300 flex flex-col transition-colors duration-150 relative',
+                         isCurrentMonth ? className : 'bg-gray-100 cursor-not-allowed text-gray-400',
                          !isDisabled && isCurrentMonth && 'cursor-pointer'
                       )}
                       onClick={() => !isDisabled && isCurrentMonth && onDateClick(hall, day)}

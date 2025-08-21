@@ -15,6 +15,12 @@ const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 5 }, (_, i) => (currentYear + i).toString());
 const months = Array.from({ length: 12 }, (_, i) => ({ value: (i + 1).toString(), label: format(new Date(currentYear, i), 'MMMM') }));
 
+const LegendItem = ({ colorClass, label }: { colorClass: string; label: string }) => (
+    <div className="flex items-center gap-2">
+        <div className={`w-5 h-5 rounded-sm ${colorClass}`}></div>
+        <span className="text-sm text-muted-foreground">{label}</span>
+    </div>
+);
 
 export default function HallBookingClient() {
   const [showCalendar, setShowCalendar] = useState(false);
@@ -130,6 +136,11 @@ export default function HallBookingClient() {
                     onMonthChange={handleMonthChange}
                     onDateClick={handleBookingClick}
                  />
+                 <div className="mt-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+                    <LegendItem colorClass="bg-gray-700" label="Available" />
+                    <LegendItem colorClass="bg-red-600" label="Booked" />
+                    <LegendItem colorClass="bg-yellow-500" label="Pending" />
+                 </div>
                  <div className="mt-6 flex justify-center">
                     <Button asChild size="lg">
                         <Link href="/online-booking">Proceed to Online Booking</Link>
