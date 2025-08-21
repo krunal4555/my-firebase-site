@@ -26,6 +26,11 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
+        <footer className="bg-card shadow-inner mt-auto py-4">
+            <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
+                COPYRIGHT BY GANDHINAGAR MUNICIPAL CORPORATION 2025
+            </div>
+        </footer>
         <Toaster />
       </body>
     </html>
