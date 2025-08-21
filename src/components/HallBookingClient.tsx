@@ -137,9 +137,10 @@ export default function HallBookingClient() {
                     onDateClick={handleBookingClick}
                  />
                  <div className="mt-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
-                    <LegendItem colorClass="bg-gray-700" label="Available" />
+                    <LegendItem colorClass="bg-green-200" label="Available" />
                     <LegendItem colorClass="bg-red-600" label="Booked" />
                     <LegendItem colorClass="bg-yellow-500" label="Pending" />
+                    <LegendItem colorClass="bg-gray-200" label="Past Date" />
                  </div>
                  <div className="mt-6 flex justify-center">
                     <Button asChild size="lg">

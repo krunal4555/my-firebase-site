@@ -57,13 +57,14 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
 
     if (isPast) return { className: 'bg-gray-200 text-gray-400 cursor-not-allowed', isDisabled: true };
     
-    if (dayBookings.length === 0) return { className: 'bg-gray-700 text-white cursor-pointer hover:bg-gray-800', isDisabled: false };
+    if (dayBookings.length === 0) return { className: 'bg-green-200 text-green-800 cursor-pointer hover:bg-green-300', isDisabled: false };
 
     const booking = dayBookings[0];
     if (booking.status === 'Blocked' || booking.status === 'Booked') return { className: 'bg-red-600 text-white cursor-not-allowed', isDisabled: true };
     if (booking.status === 'Pending') return { className: 'bg-yellow-500 text-white cursor-pointer hover:bg-yellow-600', isDisabled: false };
+    if (booking.status === 'Available') return { className: 'bg-green-200 text-green-800 cursor-pointer hover:bg-green-300', isDisabled: false };
 
-    return { className: 'bg-gray-700 text-white cursor-pointer hover:bg-gray-800', isDisabled: false };
+    return { className: 'bg-green-200 text-green-800 cursor-pointer hover:bg-green-300', isDisabled: false };
   };
 
   const calendarDays = [];
