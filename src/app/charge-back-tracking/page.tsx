@@ -3,13 +3,17 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronUp, UserCircle, LogOut, CalendarIcon, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 const SidebarLink = ({ href, children, isActive, onClick }: { href: string; children: React.ReactNode; isActive: boolean; onClick: (href: string) => void }) => (
     <li>
@@ -48,6 +52,8 @@ const FormField = ({ label, children, required = false }: { label: string; child
 export default function ChargeBackTrackingPage() {
     const [activeLink, setActiveLink] = useState('/charge-back-tracking');
     const [applicantName, setApplicantName] = useState('');
+    const [dateFrom, setDateFrom] = useState<Date>();
+    const [dateTo, setDateTo] = useState<Date>();
     const router = useRouter();
 
     useEffect(() => {
@@ -116,16 +122,52 @@ export default function ChargeBackTrackingPage() {
                         <FormSection title="Form Details">
                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                                 <FormField label="Date From" required>
-                                    <div className="relative">
-                                        <Input type="text" value="18-Aug-2025" />
-                                        <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                                    </div>
+                                    <Popover>
+                                        <PopoverTrigger asChild>
+                                            <Button
+                                            variant={"outline"}
+                                            className={cn(
+                                                "w-full justify-start text-left font-normal",
+                                                !dateFrom && "text-muted-foreground"
+                                            )}
+                                            >
+                                            <CalendarIcon className="mr-2 h-4 w-4" />
+                                            {dateFrom ? format(dateFrom, "PPP") : <span>Pick a date</span>}
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-auto p-0">
+                                            <Calendar
+                                            mode="single"
+                                            selected={dateFrom}
+                                            onSelect={setDateFrom}
+                                            initialFocus
+                                            />
+                                        </PopoverContent>
+                                    </Popover>
                                 </FormField>
                                  <FormField label="Date To" required>
-                                    <div className="relative">
-                                        <Input type="text" value="18-Aug-2025" />
-                                        <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                                    </div>
+                                    <Popover>
+                                        <PopoverTrigger asChild>
+                                            <Button
+                                            variant={"outline"}
+                                            className={cn(
+                                                "w-full justify-start text-left font-normal",
+                                                !dateTo && "text-muted-foreground"
+                                            )}
+                                            >
+                                            <CalendarIcon className="mr-2 h-4 w-4" />
+                                            {dateTo ? format(dateTo, "PPP") : <span>Pick a date</span>}
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-auto p-0">
+                                            <Calendar
+                                            mode="single"
+                                            selected={dateTo}
+                                            onSelect={setDateTo}
+                                            initialFocus
+                                            />
+                                        </PopoverContent>
+                                    </Popover>
                                 </FormField>
                                  <FormField label="Mobile No">
                                     <Input value="7778984561" />
