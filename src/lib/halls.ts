@@ -36,6 +36,9 @@ export const halls: Hall[] = [
 const today = new Date();
 const year = today.getFullYear();
 const month = today.getMonth(); // 0-indexed
+const nextMonth = (month + 1) % 12;
+const yearOfNextMonth = month === 11 ? year + 1 : year;
+
 
 function formatDate(d: Date): string {
     return d.toISOString().split('T')[0];
@@ -47,33 +50,46 @@ export const bookings: Booking[] = [
   { hallId: 'th-01', date: formatDate(new Date(year, month, 9)), shifts: ['Morning'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 18)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 25)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, nextMonth, 5)), shifts: ['Evening'], status: 'Booked' },
+
 
   // Naranpura Community Hall
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 5)), shifts: ['Morning'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 7)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 14)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 20)), shifts: ['Evening'], status: 'Booked' },
+  { hallId: 'ch-01', date: formatDate(new Date(year, nextMonth, 10)), shifts: ['Full Day'], status: 'Blocked' },
+
 
   // Pritamnagar Auditorium
   { hallId: 'au-01', date: formatDate(new Date(year, month, 10)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'au-01', date: formatDate(new Date(year, month, 11)), shifts: ['Full Day'], status: 'Blocked' },
   { hallId: 'au-01', date: formatDate(new Date(year, month, 21)), shifts: ['Afternoon', 'Evening'], status: 'Booked' },
+  { hallId: 'au-01', date: formatDate(new Date(year, nextMonth, 12)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
+
 
   // Dinesh Hall
   { hallId: 'th-02', date: formatDate(new Date(year, month, 12)), shifts: ['Morning', 'Evening'], status: 'Booked' },
   { hallId: 'th-02', date: formatDate(new Date(year, month, 13)), shifts: ['Morning'], status: 'Booked' },
+  { hallId: 'th-02', date: formatDate(new Date(year, month, 22)), shifts: ['Full Day'], status: 'Blocked' },
   
   // Maninagar Community Hall
   { hallId: 'ch-02', date: formatDate(new Date(year, month, 15)), shifts: ['Full Day'], status: 'Blocked' },
   { hallId: 'ch-02', date: formatDate(new Date(year, month, 28)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
+  { hallId: 'ch-02', date: formatDate(new Date(year, nextMonth, 15)), shifts: ['Morning'], status: 'Booked' },
+
 
   // Vastrapur Amphitheatre
   { hallId: 'au-02', date: formatDate(new Date(year, month, 22)), shifts: ['Afternoon'], status: 'Booked' },
   { hallId: 'au-02', date: formatDate(new Date(year, month, 23)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'au-02', date: formatDate(new Date(year, nextMonth, 18)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
+
 
   // Bodakdev Community Hall
   { hallId: 'ch-03', date: formatDate(new Date(year, month, 8)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   { hallId: 'ch-03', date: formatDate(new Date(year, month, 17)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'ch-03', date: formatDate(new Date(year, month, 26)), shifts: ['Morning'], status: 'Booked' },
+  { hallId: 'ch-03', date: formatDate(new Date(year, nextMonth, 20)), shifts: ['Evening'], status: 'Booked' },
 ];
 
 
