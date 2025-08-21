@@ -13,6 +13,10 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 const SidebarLink = ({ href, children, isActive, onClick }: { href: string; children: React.ReactNode; isActive: boolean; onClick: (href: string) => void }) => (
     <li>
@@ -51,6 +55,8 @@ const FormField = ({ label, children, required = false }: { label: string; child
 export default function HallBookingPage() {
     const [activeLink, setActiveLink] = useState('/hall-booking');
     const [applicantName, setApplicantName] = useState('');
+    const [fromDate, setFromDate] = useState<Date>();
+    const [toDate, setToDate] = useState<Date>();
     const router = useRouter();
 
     useEffect(() => {
@@ -109,7 +115,7 @@ export default function HallBookingPage() {
                                         <SidebarLink href="/hall-booking" isActive={activeLink === '/hall-booking'} onClick={handleNavigation}>• Hall Booking</SidebarLink>
                                         <SidebarLink href="/charge-back-tracking" isActive={activeLink === '/charge-back-tracking'} onClick={handleNavigation}>• Charge Back Tracking</SidebarLink>
                                     </ul>
-                                </nav>
+                                 </nav>
                             </CardContent>
                         </Card>
                     </aside>
@@ -157,16 +163,52 @@ export default function HallBookingPage() {
                                             </FormField>
                                             <div/>
                                             <FormField label="Booking From Date" required>
-                                                <div className="relative">
-                                                    <Input type="text" value="31/Aug/2025" />
-                                                    <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                                                </div>
+                                                <Popover>
+                                                    <PopoverTrigger asChild>
+                                                        <Button
+                                                        variant={"outline"}
+                                                        className={cn(
+                                                            "w-full justify-start text-left font-normal",
+                                                            !fromDate && "text-muted-foreground"
+                                                        )}
+                                                        >
+                                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                                        {fromDate ? format(fromDate, "PPP") : <span>Pick a date</span>}
+                                                        </Button>
+                                                    </PopoverTrigger>
+                                                    <PopoverContent className="w-auto p-0">
+                                                        <Calendar
+                                                        mode="single"
+                                                        selected={fromDate}
+                                                        onSelect={setFromDate}
+                                                        initialFocus
+                                                        />
+                                                    </PopoverContent>
+                                                </Popover>
                                             </FormField>
                                              <FormField label="Booking To Date" required>
-                                                <div className="relative">
-                                                    <Input type="text" value="31/Aug/2025" />
-                                                    <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                                                </div>
+                                                <Popover>
+                                                    <PopoverTrigger asChild>
+                                                        <Button
+                                                        variant={"outline"}
+                                                        className={cn(
+                                                            "w-full justify-start text-left font-normal",
+                                                            !toDate && "text-muted-foreground"
+                                                        )}
+                                                        >
+                                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                                        {toDate ? format(toDate, "PPP") : <span>Pick a date</span>}
+                                                        </Button>
+                                                    </PopoverTrigger>
+                                                    <PopoverContent className="w-auto p-0">
+                                                        <Calendar
+                                                        mode="single"
+                                                        selected={toDate}
+                                                        onSelect={setToDate}
+                                                        initialFocus
+                                                        />
+                                                    </PopoverContent>
+                                                </Popover>
                                             </FormField>
                                              <FormField label="Purpose of Program" required>
                                                 <Select>
