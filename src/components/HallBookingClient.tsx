@@ -140,6 +140,7 @@ export default function HallBookingClient() {
                     <LegendItem colorClass="bg-green-200" label="Available" />
                     <LegendItem colorClass="bg-red-600" label="Booked" />
                     <LegendItem colorClass="bg-yellow-500" label="Pending" />
+                    <LegendItem colorClass="bg-gray-400" label="Blocked" />
                     <LegendItem colorClass="bg-gray-200" label="Past Date" />
                  </div>
                  <div className="mt-6 flex justify-center">
