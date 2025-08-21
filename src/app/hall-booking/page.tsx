@@ -76,7 +76,7 @@ export default function HallBookingPage() {
             <header className="bg-white shadow-md">
                 <div className="container mx-auto px-4">
                     <div className="py-2 text-gray-600 text-sm hidden sm:block">Hall Booking System</div>
-                    <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-[#357ebd] text-white -mx-4 px-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-primary text-primary-foreground -mx-4 px-4">
                         <h1 className="text-xl font-bold mb-2 sm:mb-0">Hall Booking System</h1>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
@@ -330,7 +330,7 @@ export default function HallBookingPage() {
                                              <Checkbox id="declaration-check" className="mt-1" />
                                              <Label htmlFor="declaration-check" className="text-xs text-gray-600">
                                                 હું નીચે સહી કરનાર, મારા શ્રેષ્ઠ જ્ઞાન અને માન્યતા મુજબ જાહેર કરું છું કે ઉપરની વિગતો સાચી છે અને મેં અરજીપત્રકની તમામ શરતો વાંચી અને સ્વીકારી છે. જો કોઈ પણ માહિતી ખોટી જણાશે તો મારી અરજી રદ કરવામાં આવશે અને અમદાવાદ મ્યુનિસિપલ કોર્પોરેશન દ્વારા લેવાયેલ કોઈપણ નિર્ણય મને બંધનકર્તા રહેશે. <br/>
-                                                 <Link href="#" className="text-red-600 font-semibold">AMC હોલના અન્ય નિયમો CLICK HERE</Link>
+                                                 <Link href="#" className="text-red-600 font-semibold">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                              </Label>
                                          </div>
                                      </FormSection>

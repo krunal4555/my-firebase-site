@@ -56,7 +56,7 @@ export default function DashboardPage() {
             <header className="bg-white shadow-md">
                 <div className="container mx-auto px-4">
                     <div className="py-2 text-gray-600 text-sm hidden sm:block">Hall Booking System</div>
-                    <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-[#357ebd] text-white -mx-4 px-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-primary text-primary-foreground -mx-4 px-4">
                         <h1 className="text-xl font-bold mb-2 sm:mb-0">Hall Booking System</h1>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export default function DashboardPage() {
                                         </TableHeader>
                                         <TableBody>
                                             <TableRow>
-                                                <TableCell>AMC001234</TableCell>
+                                                <TableCell>GMC001234</TableCell>
                                                 <TableCell>Dr. Shyama Prasad Mukherjee Auditorium</TableCell>
                                                 <TableCell>31/Aug/2025</TableCell>
                                                 <TableCell>Shift-1 (8AM-12PM)</TableCell>
