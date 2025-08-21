@@ -4,47 +4,56 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { suggestHall, type SuggestHallOutput } from "@/ai/flows/suggest-hall";
+import { gmcChatbot } from "@/ai/flows/gmc-chatbot";
 import { CardContent, CardFooter } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Lightbulb, PartyPopper } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Bot, User, Send } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const suggestionSchema = z.object({
-  eventDescription: z.string().min(20, "Please provide a more detailed description (at least 20 characters)."),
-  expectedAttendees: z.coerce.number().min(1, "There must be at least 1 attendee."),
+const chatSchema = z.object({
+  message: z.string().min(1, "Message cannot be empty."),
 });
 
-type SuggestionFormValues = z.infer<typeof suggestionSchema>;
+type ChatFormValues = z.infer<typeof chatSchema>;
+
+interface Message {
+  role: "user" | "bot";
+  text: string;
+}
 
 export default function AiSuggestionClient() {
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<SuggestHallOutput | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const form = useForm<SuggestionFormValues>({
-    resolver: zodResolver(suggestionSchema),
+  const form = useForm<ChatFormValues>({
+    resolver: zodResolver(chatSchema),
     defaultValues: {
-      eventDescription: "",
-      expectedAttendees: 50,
+      message: "",
     },
   });
 
-  const onSubmit = async (data: SuggestionFormValues) => {
+  const onSubmit = async (data: ChatFormValues) => {
     setLoading(true);
     setError(null);
-    setResult(null);
+
+    const userMessage: Message = { role: "user", text: data.message };
+    setMessages(prev => [...prev, userMessage]);
+    form.reset();
 
     try {
-      const res = await suggestHall(data);
-      setResult(res);
+      const res = await gmcChatbot(data.message);
+      const botMessage: Message = { role: "bot", text: res };
+      setMessages(prev => [...prev, botMessage]);
     } catch (e) {
       setError("An unexpected error occurred. Please try again.");
       console.error(e);
+      const errorMessage: Message = { role: "bot", text: "Sorry, I couldn't process that. Please try again."};
+      setMessages(prev => [...prev, errorMessage]);
     } finally {
       setLoading(false);
     }
@@ -52,87 +61,64 @@ export default function AiSuggestionClient() {
 
   return (
     <>
+      <CardContent>
+        <ScrollArea className="h-96 w-full pr-4">
+            <div className="space-y-4">
+                {messages.map((msg, index) => (
+                    <div key={index} className={cn("flex items-start gap-3", msg.role === 'user' ? 'justify-end' : '')}>
+                        {msg.role === 'bot' && (
+                            <Avatar className="w-8 h-8">
+                                <AvatarFallback><Bot /></AvatarFallback>
+                            </Avatar>
+                        )}
+                        <div className={cn("p-3 rounded-lg max-w-sm", msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
+                            <p className="text-sm">{msg.text}</p>
+                        </div>
+                         {msg.role === 'user' && (
+                            <Avatar className="w-8 h-8">
+                                <AvatarFallback><User /></AvatarFallback>
+                            </Avatar>
+                        )}
+                    </div>
+                ))}
+                 {loading && (
+                    <div className="flex items-start gap-3">
+                         <Avatar className="w-8 h-8">
+                            <AvatarFallback><Bot /></AvatarFallback>
+                        </Avatar>
+                        <div className="p-3 rounded-lg bg-muted">
+                            <div className="flex items-center gap-2">
+                                <span className="h-2 w-2 bg-foreground rounded-full animate-pulse [animation-delay:-0.3s]"></span>
+                                <span className="h-2 w-2 bg-foreground rounded-full animate-pulse [animation-delay:-0.15s]"></span>
+                                <span className="h-2 w-2 bg-foreground rounded-full animate-pulse"></span>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </ScrollArea>
+      </CardContent>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-6">
+          <CardFooter className="gap-2">
             <FormField
               control={form.control}
-              name="eventDescription"
+              name="message"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Event Description</FormLabel>
+                <FormItem className="flex-grow">
                   <FormControl>
-                    <Textarea
-                      placeholder="e.g., A corporate conference with keynote speakers, or a wedding reception with a dance floor."
-                      rows={4}
-                      {...field}
-                    />
+                    <Input placeholder="Ask about GMC services..." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="expectedAttendees"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Expected Number of Attendees</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="100" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </CardContent>
-          <CardFooter>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading ? "Thinking..." : "Get Suggestions"}
+            <Button type="submit" disabled={loading} size="icon">
+              <Send />
             </Button>
           </CardFooter>
         </form>
       </Form>
-
-      {loading && (
-        <div className="px-6 pb-6 space-y-4">
-          <Skeleton className="h-8 w-1/3" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-4/5" />
-          <div className="flex gap-4 pt-4">
-              <Skeleton className="h-10 w-1/4" />
-              <Skeleton className="h-10 w-1/4" />
-          </div>
-        </div>
-      )}
-
-      {error && (
-        <div className="px-6 pb-6">
-            <Alert variant="destructive">
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-            </Alert>
-        </div>
-      )}
-
-      {result && (
-        <div className="px-6 pb-6 space-y-6">
-          <div className="space-y-2">
-            <h3 className="font-headline text-xl flex items-center gap-2"><Lightbulb className="text-primary"/>AI's Reasoning</h3>
-            <p className="text-muted-foreground">{result.reasoning}</p>
-          </div>
-          <div className="space-y-2">
-            <h3 className="font-headline text-xl flex items-center gap-2"><PartyPopper className="text-primary"/>Suggested Halls</h3>
-            <div className="flex flex-wrap gap-3">
-              {result.suggestedHalls.map((hall, index) => (
-                <div key={index} className="bg-primary/10 text-primary font-semibold rounded-full px-4 py-2">
-                  {hall}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

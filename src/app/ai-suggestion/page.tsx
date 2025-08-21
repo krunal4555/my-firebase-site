@@ -11,9 +11,9 @@ export default function AiSuggestionPage() {
                     <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit">
                         <Bot className="w-8 h-8 text-primary" />
                     </div>
-                    <CardTitle className="font-headline text-3xl mt-2">AI Hall Suggester</CardTitle>
+                    <CardTitle className="font-headline text-3xl mt-2">GMC AI Assistant</CardTitle>
                     <CardDescription className="text-base">
-                        Not sure which hall to book? Describe your event, and our AI will suggest the perfect venues for you.
+                        Have questions about GMC services? Ask our AI assistant for help.
                     </CardDescription>
                 </CardHeader>
                 <AiSuggestionClient />
