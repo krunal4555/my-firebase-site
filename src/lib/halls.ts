@@ -45,18 +45,22 @@ function formatDate(d: Date): string {
 }
 
 export const bookings: Booking[] = [
-  // Tagore Memorial Hall (th-01)
+  // Tagore Memorial Hall (th-01) - Add more current month bookings
   { hallId: 'th-01', date: formatDate(new Date(year, month, 2)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 3)), shifts: ['Morning', 'Afternoon'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 4)), shifts: ['Morning'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 9)), shifts: ['Full Day'], status: 'Blocked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 10)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 11)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 15)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 16)), shifts: ['Morning'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 18)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 22)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 23)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 24)), shifts: ['Full Day'], status: 'Blocked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 25)), shifts: ['Morning'], status: 'Pending' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 28)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-01', date: formatDate(new Date(year, month, 29)), shifts: ['Full Day'], status: 'Blocked' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 30)), shifts: ['Morning', 'Afternoon'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, month, 31)), shifts: ['Morning'], status: 'Pending' },
   { hallId: 'th-01', date: formatDate(new Date(year, nextMonth, 5)), shifts: ['Evening'], status: 'Booked' },
@@ -71,6 +75,7 @@ export const bookings: Booking[] = [
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 14)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 15)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, month, 20)), shifts: ['Evening'], status: 'Pending' },
+  { hallId: 'ch-01', date: formatDate(new Date(year, month, 21)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'ch-01', date: formatDate(new Date(year, nextMonth, 10)), shifts: ['Full Day'], status: 'Blocked' },
 
 
@@ -81,6 +86,7 @@ export const bookings: Booking[] = [
   { hallId: 'au-01', date: formatDate(new Date(year, month, 16)), shifts: ['Morning'], status: 'Pending' },
   { hallId: 'au-01', date: formatDate(new Date(year, month, 17)), shifts: ['Afternoon', 'Evening'], status: 'Booked' },
   { hallId: 'au-01', date: formatDate(new Date(year, month, 21)), shifts: ['Afternoon', 'Evening'], status: 'Booked' },
+  { hallId: 'au-01', date: formatDate(new Date(year, month, 26)), shifts: ['Full Day'], status: 'Booked' },
   { hallId: 'au-01', date: formatDate(new Date(year, nextMonth, 12)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   
   
