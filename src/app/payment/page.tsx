@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator';
 
 const PaymentDetailRow = ({ label, value }: { label: string, value: string | number }) => (
     <>
-        <div className="py-3 px-4 text-sm font-medium text-gray-600">{label}</div>
+        <div className="py-3 px-4 text-sm font-medium text-gray-600 bg-gray-50">{label}</div>
         <div className="py-3 px-4 text-sm text-gray-800">{value}</div>
     </>
 );
@@ -26,7 +26,7 @@ export default function PaymentPage() {
 
     return (
         <div className="min-h-[80vh] bg-gray-50 flex items-center justify-center py-12 px-4">
-            <div className="w-full max-w-4xl mx-auto">
+            <div className="w-full max-w-2xl mx-auto">
                 <div className="text-sm text-gray-600 mb-2">
                     <span className="font-semibold">Online Services</span> | <span>Common Payment</span>
                 </div>
@@ -35,7 +35,7 @@ export default function PaymentPage() {
                         <CardTitle className="text-center text-lg tracking-wider">PAYMENT CONFIRMATION</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <div className="grid grid-cols-2 border-b">
+                        <div className="grid grid-cols-[auto,1fr] border-b">
                            <PaymentDetailRow label="Module Key" value="210825-044-01-00002" />
                            <PaymentDetailRow label="Payment Ref.No" value="14449234" />
                            <PaymentDetailRow label="Service Name" value="HALL BOOKING" />
@@ -44,7 +44,7 @@ export default function PaymentPage() {
                            <PaymentDetailRow label="Charges (Rs.)" value="11620.00" />
                         </div>
                         <div className="p-6 space-y-4">
-                            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                                <div className="space-y-2">
                                  <Label htmlFor="email" className="text-sm font-medium text-gray-700">Email ID</Label>
                                  <Input id="email" readOnly className="bg-gray-100" />
@@ -55,7 +55,7 @@ export default function PaymentPage() {
                                </div>
                             </div>
                              <div className="flex items-center space-x-6 pt-4">
-                                <RadioGroup defaultValue="gateway1" className="flex items-center">
+                                <RadioGroup defaultValue="gateway1" className="flex flex-col sm:flex-row gap-4">
                                     <div className="flex items-center space-x-2">
                                         <RadioGroupItem value="gateway1" id="gateway1" />
                                         <Label htmlFor="gateway1">Payment Gateway 1</Label>

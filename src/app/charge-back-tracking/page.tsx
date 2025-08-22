@@ -194,7 +194,7 @@ export default function ChargeBackTrackingPage() {
                                 <FormField label="Id/Number">
                                      <Input />
                                  </FormField>
-                                 <div className="flex items-end space-x-2 col-span-full lg:col-span-2">
+                                 <div className="flex flex-col sm:flex-row items-end space-y-2 sm:space-y-0 sm:space-x-2 col-span-full lg:col-span-2">
                                      <Button className="w-full lg:w-auto">
                                         <Search className="mr-2 h-4 w-4" />
                                         Search
@@ -214,7 +214,7 @@ export default function ChargeBackTrackingPage() {
 
             {/* Footer */}
             <footer className="bg-white mt-auto">
-                <div className="container mx-auto px-4 py-3 flex justify-between items-center text-xs text-gray-500">
+                <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
                     <span>@copyright from hallbokingsyatem 2025</span>
                     <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <ChevronUp />

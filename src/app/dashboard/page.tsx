@@ -103,26 +103,28 @@ export default function DashboardPage() {
                             </CardHeader>
                             <CardContent>
                                 {hasBooking ? (
-                                     <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead>Application No</TableHead>
-                                                <TableHead>Hall Name</TableHead>
-                                                <TableHead>Booking Date</TableHead>
-                                                <TableHead>Shift</TableHead>
-                                                <TableHead>Status</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            <TableRow>
-                                                <TableCell>GMC001234</TableCell>
-                                                <TableCell>Dr. Shyama Prasad Mukherjee Auditorium</TableCell>
-                                                <TableCell>31/Aug/2025</TableCell>
-                                                <TableCell>Shift-1 (8AM-12PM)</TableCell>
-                                                <TableCell><Badge>In Draw</Badge></TableCell>
-                                            </TableRow>
-                                        </TableBody>
-                                    </Table>
+                                     <div className="w-full overflow-x-auto">
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    <TableHead>Application No</TableHead>
+                                                    <TableHead>Hall Name</TableHead>
+                                                    <TableHead>Booking Date</TableHead>
+                                                    <TableHead>Shift</TableHead>
+                                                    <TableHead>Status</TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                <TableRow>
+                                                    <TableCell>GMC001234</TableCell>
+                                                    <TableCell>Dr. Shyama Prasad Mukherjee Auditorium</TableCell>
+                                                    <TableCell>31/Aug/2025</TableCell>
+                                                    <TableCell>Shift-1 (8AM-12PM)</TableCell>
+                                                    <TableCell><Badge>In Draw</Badge></TableCell>
+                                                </TableRow>
+                                            </TableBody>
+                                        </Table>
+                                     </div>
                                 ) : (
                                     <div className="min-h-[40vh] flex items-center justify-center">
                                         <div className="text-center text-gray-500 border border-gray-400 inline-block px-4 py-1">
@@ -138,7 +140,7 @@ export default function DashboardPage() {
 
             {/* Footer */}
             <footer className="bg-white mt-auto">
-                <div className="container mx-auto px-4 py-3 flex justify-between items-center text-xs text-gray-500">
+                <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
                     <span>@copyright from hallbokingsyatem 2025</span>
                     <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <ChevronUp />

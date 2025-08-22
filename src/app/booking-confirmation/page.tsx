@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronUp, UserCircle, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -36,8 +36,8 @@ const FormSection = ({ title, children }: { title: string; children: React.React
 );
 
 const FormField = ({ label, children, required = false }: { label: string; children: React.ReactNode; required?: boolean }) => (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        <Label className="font-medium text-right">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 items-center">
+        <Label className="font-medium md:text-right">
             {label} {required && <span className="text-red-500">*</span>}
         </Label>
         <div className="md:col-span-2">
@@ -153,10 +153,10 @@ export default function BookingConfirmationPage() {
                                      <Link href="#" className="text-red-600 font-semibold hover:underline ml-7 text-sm">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                  </div>
                             </CardContent>
-                            <CardFooter className="flex justify-center space-x-4 p-6 bg-gray-50 border-t">
-                                <Button onClick={handleConfirm} className="bg-green-600 hover:bg-green-700 text-white">Confirm Booking</Button>
-                                <Button variant="outline" className="bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
-                                <Button variant="destructive" onClick={() => router.push('/hall-booking')}>Close</Button>
+                            <CardFooter className="flex flex-col sm:flex-row justify-center items-center gap-2 p-6 bg-gray-50 border-t">
+                                <Button onClick={handleConfirm} className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white">Confirm Booking</Button>
+                                <Button variant="outline" className="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
+                                <Button variant="destructive" className="w-full sm:w-auto" onClick={() => router.push('/hall-booking')}>Close</Button>
                             </CardFooter>
                         </Card>
                     </main>
@@ -165,7 +165,7 @@ export default function BookingConfirmationPage() {
 
             {/* Footer */}
             <footer className="bg-white mt-auto">
-                <div className="container mx-auto px-4 py-3 flex justify-between items-center text-xs text-gray-500">
+                <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
                     <span>@copyright from hallbokingsyatem 2025</span>
                     <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <ChevronUp />

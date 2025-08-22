@@ -50,7 +50,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container mx-auto flex items-center justify-center min-h-[80vh]">
+    <div className="container mx-auto flex items-center justify-center min-h-[80vh] py-8">
       <Card className="w-full max-w-md shadow-2xl">
         {step === 'enter-mobile' ? (
           <form onSubmit={handleSendOtp}>
@@ -61,7 +61,7 @@ export default function LoginPage() {
               <CardTitle className="font-headline text-2xl">Login</CardTitle>
               <CardDescription>Enter your mobile number to receive an OTP.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-4 sm:px-6">
               <div className="space-y-2">
                 <Label htmlFor="mobile">Mobile Number</Label>
                 <Input 
@@ -74,7 +74,7 @@ export default function LoginPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col gap-2">
+            <CardFooter className="flex flex-col gap-2 p-4 sm:p-6">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Sending..." : "Send OTP"}
                 <ArrowRight />
@@ -96,7 +96,7 @@ export default function LoginPage() {
               <CardTitle className="font-headline text-2xl">Verify OTP</CardTitle>
               <CardDescription>Enter the 6-digit OTP sent to +91 {mobile}.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-4 sm:px-6">
               <div className="space-y-2">
                 <Label htmlFor="otp">One-Time Password</Label>
                 <Input 
@@ -109,7 +109,7 @@ export default function LoginPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col gap-4">
+            <CardFooter className="flex flex-col gap-4 p-4 sm:p-6">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Verifying..." : "Verify & Login"}
                 <KeyRound />

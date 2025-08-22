@@ -18,8 +18,8 @@ const Captcha = () => {
     }
 
     return (
-        <div className="flex items-center gap-4">
-            <div className="bg-gray-200 w-full max-w-[150px] text-center py-2 rounded-md tracking-[0.2em] font-bold text-lg select-none">
+        <div className="flex items-center gap-2 sm:gap-4">
+            <div className="bg-gray-200 w-full max-w-[120px] sm:max-w-[150px] text-center py-2 rounded-md tracking-[0.2em] font-bold text-lg select-none">
                 {captcha}
             </div>
             <Button type="button" variant="outline" size="icon" onClick={() => setCaptcha(generateCaptcha())}>
@@ -94,7 +94,7 @@ export default function OnlineBookingPage() {
               <CardTitle className="font-headline text-2xl">Hall Booking Application</CardTitle>
               <CardDescription>Enter your details to start the booking process.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4 px-8">
+            <CardContent className="space-y-4 px-4 sm:px-8">
               <div className="space-y-2">
                 <Label htmlFor="name">Applicant Name <span className="text-red-500">*</span></Label>
                 <Input id="name" value={formData.name} onChange={handleChange} required />
@@ -109,13 +109,13 @@ export default function OnlineBookingPage() {
               </div>
               <div className="space-y-2">
                  <Label htmlFor="captcha">Enter Captcha <span className="text-red-500">*</span></Label>
-                 <div className="flex items-center gap-4">
+                 <div className="flex items-center gap-2 sm:gap-4">
                     <Input id="captcha" value={formData.captcha} onChange={handleChange} required />
                     <Captcha />
                  </div>
               </div>
             </CardContent>
-            <CardFooter className="p-8">
+            <CardFooter className="p-4 sm:p-8">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Sending..." : "Send OTP"}
                 <Send />
@@ -131,7 +131,7 @@ export default function OnlineBookingPage() {
               <CardTitle className="font-headline text-2xl">Verify OTP</CardTitle>
               <CardDescription>Enter the 6-digit OTP sent to +91 {formData.mobile}.</CardDescription>
             </CardHeader>
-            <CardContent className="px-8">
+            <CardContent className="px-4 sm:px-8">
               <div className="space-y-2">
                 <Label htmlFor="otp">One-Time Password</Label>
                 <Input 
@@ -144,7 +144,7 @@ export default function OnlineBookingPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col gap-4 p-8">
+            <CardFooter className="flex flex-col gap-4 p-4 sm:p-8">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Verifying..." : "Verify & Submit"}
                 <KeyRound />
