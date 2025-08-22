@@ -10,7 +10,7 @@ export type Hall = {
   price: number;
 };
 
-export type Shift = 'Morning' | 'Afternoon' | 'Evening' | 'Full Day';
+export type Shift = 'Morning' | 'Afternoon' | 'Evening';
 export type BookingStatus = 'Booked' | 'Blocked' | 'Available' | 'Pending';
 
 export type Booking = {
@@ -46,29 +46,44 @@ function formatDate(d: Date): string {
 
 export const bookings: Booking[] = [
   // Town Hall, Gandhinagar (th-gandhinagar)
-  { hallId: 'th-gandhinagar', date: formatDate(new Date(year, month, 5)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'th-gandhinagar', date: formatDate(new Date(year, month, 5)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
   { hallId: 'th-gandhinagar', date: formatDate(new Date(year, month, 10)), shifts: ['Morning', 'Afternoon'], status: 'Pending' },
-  { hallId: 'th-gandhinagar', date: formatDate(new Date(year, month, 15)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'th-gandhinagar', date: formatDate(new Date(year, month, 15)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Blocked' },
 
   // GUDA Party Plot, Sargasan (pp-sargasan)
-  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 7)), shifts: ['Full Day'], status: 'Booked' },
-  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 12)), shifts: ['Full Day'], status: 'Pending' },
-  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 20)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 7)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
+  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 12)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Pending' },
+  { hallId: 'pp-sargasan', date: formatDate(new Date(year, month, 20)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
 
   // Dr. Babasaheb Ambedkar Hall (au-ambedkar)
   { hallId: 'au-ambedkar', date: formatDate(new Date(year, month, 8)), shifts: ['Morning', 'Afternoon'], status: 'Booked' },
   { hallId: 'au-ambedkar', date: formatDate(new Date(year, month, 18)), shifts: ['Evening'], status: 'Pending' },
-  { hallId: 'au-ambedkar', date: formatDate(new Date(year, month, 25)), shifts: ['Full Day'], status: 'Blocked' },
+  { hallId: 'au-ambedkar', date: formatDate(new Date(year, month, 25)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Blocked' },
 
   // Gandhinagar Muncipal corporation hall (au-gmc)
-  { hallId: 'au-gmc', date: formatDate(new Date(year, month, 6)), shifts: ['Full Day'], status: 'Booked' },
+  { hallId: 'au-gmc', date: formatDate(new Date(year, month, 6)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
   { hallId: 'au-gmc', date: formatDate(new Date(year, month, 16)), shifts: ['Morning'], status: 'Pending' },
   
   // Rangmanch, Sector 22 (pp-rangmanch-22)
-  { hallId: 'pp-rangmanch-22', date: formatDate(new Date(year, month, 3)), shifts: ['Full Day'], status: 'Booked' },
-  { hallId: 'pp-rangmanch-22', date: formatDate(new Date(year, month, 14)), shifts: ['Full Day'], status: 'Pending' },
+  { hallId: 'pp-rangmanch-22', date: formatDate(new Date(year, month, 3)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Booked' },
+  { hallId: 'pp-rangmanch-22', date: formatDate(new Date(year, month, 14)), shifts: ['Morning', 'Afternoon', 'Evening'], status: 'Pending' },
 
 ];
 
 
-export const shifts = ['Morning', 'Afternoon', 'Evening'] as const;
+export const shifts: Shift[] = ['Morning', 'Afternoon', 'Evening'];
+
+export const purposes: string[] = [
+    "Marriage",
+    "Reception",
+    "Engagement",
+    "Birthday Party",
+    "Corporate Event",
+    "Seminar",
+    "Conference",
+    "Cultural Event",
+    "Exhibition",
+    "Religious Function"
+];
+
+    

@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { hallCategories, halls, Hall, shifts, purposes } from '@/lib/halls';
 
 const SidebarLink = ({ href, children, isActive, onClick }: { href: string; children: React.ReactNode; isActive: boolean; onClick: (href: string) => void }) => (
     <li>
@@ -58,6 +59,27 @@ export default function HallBookingPage() {
     const [fromDate, setFromDate] = useState<Date>();
     const [toDate, setToDate] = useState<Date>();
     const router = useRouter();
+
+    const [selectedCategory, setSelectedCategory] = useState<string>(hallCategories[0]);
+    const [availableHalls, setAvailableHalls] = useState<Hall[]>([]);
+    const [selectedHallId, setSelectedHallId] = useState<string | undefined>(undefined);
+    
+    useEffect(() => {
+        const hallsInCat = halls.filter(h => h.category === selectedCategory);
+        setAvailableHalls(hallsInCat);
+        if (hallsInCat.length > 0) {
+          setSelectedHallId(hallsInCat[0].id);
+        } else {
+          setSelectedHallId(undefined);
+        }
+      }, [selectedCategory]);
+    
+    useEffect(() => {
+        // When category changes, if there are available halls, set the first one as selected.
+        if(availableHalls.length > 0 && !availableHalls.find(h => h.id === selectedHallId)) {
+            setSelectedHallId(availableHalls[0].id);
+        }
+      }, [availableHalls, selectedHallId]);
 
     useEffect(() => {
         const name = localStorage.getItem('applicantName');
@@ -147,19 +169,23 @@ export default function HallBookingPage() {
                                     <FormSection title="Hall Details">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <FormField label="Hall Category" required>
-                                                <Select>
+                                                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                                                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                                                    <SelectContent><SelectItem value="auditorium">Auditorium Hall</SelectItem></SelectContent>
+                                                    <SelectContent>
+                                                        {hallCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
+                                                    </SelectContent>
                                                 </Select>
                                             </FormField>
                                             <FormField label="Hall Name" required>
-                                                 <Select>
+                                                 <Select value={selectedHallId} onValueChange={setSelectedHallId} disabled={!availableHalls.length}>
                                                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                                                    <SelectContent><SelectItem value="shyamaprasad">Dr. Shyama Prasad Mukherjee Auditorium Hall (Including Light, Mike and AC)</SelectItem></SelectContent>
+                                                    <SelectContent>
+                                                        {availableHalls.map(h => <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>)}
+                                                    </SelectContent>
                                                 </Select>
                                             </FormField>
                                             <FormField label="Area Name">
-                                                <Input value="Vastral" readOnly/>
+                                                <Input value="Gandhinagar" readOnly/>
                                             </FormField>
                                             <div/>
                                             <FormField label="Booking From Date" required>
@@ -181,6 +207,7 @@ export default function HallBookingPage() {
                                                         mode="single"
                                                         selected={fromDate}
                                                         onSelect={setFromDate}
+                                                        disabled={(date) => date < new Date() || date > new Date("2030-01-01")}
                                                         initialFocus
                                                         />
                                                     </PopoverContent>
@@ -205,6 +232,7 @@ export default function HallBookingPage() {
                                                         mode="single"
                                                         selected={toDate}
                                                         onSelect={setToDate}
+                                                        disabled={(date) => date < new Date() || date > new Date("2030-01-01")}
                                                         initialFocus
                                                         />
                                                     </PopoverContent>
@@ -213,13 +241,17 @@ export default function HallBookingPage() {
                                              <FormField label="Purpose of Program" required>
                                                 <Select>
                                                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                                                    <SelectContent><SelectItem value="cultural">CULTURAL</SelectItem></SelectContent>
+                                                    <SelectContent>
+                                                        {purposes.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+                                                    </SelectContent>
                                                 </Select>
                                             </FormField>
                                              <FormField label="Shift" required>
                                                 <Select>
                                                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                                                    <SelectContent><SelectItem value="shift1">Shift-1 Time(8:00 AM To 12:00 PM)</SelectItem></SelectContent>
+                                                    <SelectContent>
+                                                        {shifts.map((shift, i) => <SelectItem key={shift} value={shift}>{`Shift-${i+1} (${shift})`}</SelectItem>)}
+                                                    </SelectContent>
                                                 </Select>
                                             </FormField>
                                             <FormField label="Is Professional Tax No. Available?">
@@ -368,12 +400,14 @@ export default function HallBookingPage() {
                                      </FormSection>
                                      
                                      <FormSection title="Declaration / બાંહેધરી પત્રક">
-                                         <div className="flex items-start space-x-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                                             <Checkbox id="declaration-check" className="mt-1" />
-                                             <Label htmlFor="declaration-check" className="text-sm text-gray-700 font-normal">
-                                                હું નીચે સહી કરનાર, મારા શ્રેષ્ઠ જ્ઞાન અને માન્યતા મુજબ જાહેર કરું છું કે ઉપરની વિગતો સાચી છે અને મેં અરજીપત્રકની તમામ શરતો વાંચી અને સ્વીકારી છે. જો કોઈ પણ માહિતી ખોટી જણાશે તો મારી અરજી રદ કરવામાં આવશે અને અમદાવાદ મ્યુનિસિપલ કોર્પોરેશન દ્વારા લેવાયેલ કોઈપણ નિર્ણય મને બંધનકર્તા રહેશે. <br/>
-                                                 <Link href="#" className="text-red-600 font-semibold hover:underline">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
-                                             </Label>
+                                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg space-y-3">
+                                             <div className="flex items-start space-x-3">
+                                                 <Checkbox id="declaration-check" className="mt-1" />
+                                                 <Label htmlFor="declaration-check" className="text-sm text-gray-700 font-normal">
+                                                    હું નીચે સહી કરનાર, મારા શ્રેષ્ઠ જ્ઞાન અને માન્યતા મુજબ જાહેર કરું છું કે ઉપરની વિગતો સાચી છે અને મેં અરજીપત્રકની તમામ શરતો વાંચી અને સ્વીકારી છે. જો કોઈ પણ માહિતી ખોટી જણાશે તો મારી અરજી રદ કરવામાં આવશે અને અમદાવાદ મ્યુનિસિપલ કોર્પોરેશન દ્વારા લેવાયેલ કોઈપણ નિર્ણય મને બંધનકર્તા રહેશે.
+                                                 </Label>
+                                             </div>
+                                             <Link href="#" className="text-red-600 font-semibold hover:underline ml-7 text-sm">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                          </div>
                                      </FormSection>
 
