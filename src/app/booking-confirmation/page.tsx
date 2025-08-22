@@ -72,8 +72,7 @@ export default function BookingConfirmationPage() {
     };
 
      const handleConfirm = () => {
-        alert("Booking Confirmed!");
-        router.push('/dashboard');
+        router.push('/payment');
     };
 
     return (
