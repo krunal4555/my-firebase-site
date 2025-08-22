@@ -33,18 +33,18 @@ const SidebarLink = ({ href, children, isActive, onClick }: { href: string; chil
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <Card>
-        <CardHeader className="bg-gray-100 p-3">
-            <CardTitle className="text-base font-semibold">{title}</CardTitle>
+        <CardHeader className="bg-secondary p-4">
+            <CardTitle className="text-lg font-semibold text-secondary-foreground">{title}</CardTitle>
         </CardHeader>
-        <CardContent className="p-4">
+        <CardContent className="p-6">
             {children}
         </CardContent>
     </Card>
 );
 
 const FormField = ({ label, children, required = false }: { label: string; children: React.ReactNode; required?: boolean }) => (
-    <div className="flex flex-col space-y-1">
-        <Label className="text-xs font-semibold text-gray-700">
+    <div className="flex flex-col space-y-2">
+        <Label className="font-medium">
             {label} {required && <span className="text-red-500">*</span>}
         </Label>
         {children}
@@ -99,17 +99,17 @@ export default function HallBookingPage() {
             </header>
 
             {/* Main Content */}
-            <div className="flex-grow container mx-auto px-4 py-4">
-                <div className="flex flex-col md:flex-row gap-6">
+            <div className="flex-grow container mx-auto px-4 py-8">
+                <div className="flex flex-col md:flex-row gap-8">
                     {/* Sidebar */}
                     <aside className="w-full md:w-1/4">
                         <Card>
-                            <CardHeader className="p-2 bg-gray-200">
-                                <h2 className="font-bold text-center">Hall</h2>
+                            <CardHeader className="p-3 bg-secondary">
+                                <h2 className="font-bold text-center text-secondary-foreground">Hall</h2>
                             </CardHeader>
                             <CardContent className="p-0">
                                 <nav>
-                                    <ul className="space-y-1">
+                                    <ul className="space-y-1 py-1">
                                         <SidebarLink href="/" isActive={activeLink === '/'} onClick={handleNavigation}>• Hall Availability</SidebarLink>
                                         <SidebarLink href="/dashboard" isActive={activeLink === '/dashboard'} onClick={handleNavigation}>• Dashboard</SidebarLink>
                                         <SidebarLink href="/hall-booking" isActive={activeLink === '/hall-booking'} onClick={handleNavigation}>• Hall Booking</SidebarLink>
@@ -121,15 +121,15 @@ export default function HallBookingPage() {
                     </aside>
 
                     {/* Content Area */}
-                    <main className="w-full md:w-3/4 space-y-6">
-                        <Card>
-                            <CardHeader className="flex flex-row items-center justify-between">
+                    <main className="w-full md:w-3/4 space-y-8">
+                        <Card className="overflow-hidden">
+                            <CardHeader className="bg-primary/10 flex flex-row items-center justify-between p-6">
                                 <div>
-                                    <CardTitle>Hall Booking</CardTitle>
-                                    <CardDescription className="text-red-600 font-semibold">Draw Registration is Open For Month & Year 03-2026</CardDescription>
+                                    <CardTitle className="text-2xl font-headline text-primary">Hall Booking</CardTitle>
+                                    <CardDescription className="text-red-600 font-semibold mt-1">Draw Registration is Open For Month & Year 03-2026</CardDescription>
                                 </div>
                                 <div className="flex items-center space-x-4">
-                                     <Label>Registration Type <span className="text-red-500">*</span></Label>
+                                     <Label className="font-semibold">Registration Type <span className="text-red-500">*</span></Label>
                                     <RadioGroup defaultValue="normal" className="flex items-center">
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="normal" id="normal" />
@@ -142,10 +142,10 @@ export default function HallBookingPage() {
                                     </RadioGroup>
                                 </div>
                             </CardHeader>
-                            <CardContent>
-                                <div className="space-y-6">
+                            <CardContent className="p-0">
+                                <div className="space-y-8 p-6">
                                     <FormSection title="Hall Details">
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <FormField label="Hall Category" required>
                                                 <Select>
                                                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
@@ -238,17 +238,17 @@ export default function HallBookingPage() {
                                                 <Input value="123456" />
                                             </FormField>
                                             <div className="flex flex-col space-y-2">
-                                                <Label className="text-xs font-semibold text-gray-700">Night Stay Required</Label>
+                                                <Label className="font-medium">Night Stay Required</Label>
                                                 <div className="flex items-center space-x-4">
                                                     <Checkbox id="night-stay" />
-                                                    <Label htmlFor="night-stay">Garba / Musical / Cultural</Label>
+                                                    <Label htmlFor="night-stay" className="font-normal">Garba / Musical / Cultural</Label>
                                                 </div>
                                             </div>
                                         </div>
                                     </FormSection>
 
-                                    <FormSection title="Payment Fees Details">
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <FormSection title="Payment & Fees Details">
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                                              <FormField label="Application Fees"><Input readOnly value="20" /></FormField>
                                              <FormField label="Usage Fees"><Input readOnly value="75000" /></FormField>
                                              <FormField label="Night Stay Fees"><Input readOnly value="0" /></FormField>
@@ -256,14 +256,14 @@ export default function HallBookingPage() {
                                              <FormField label="Garba / Musical / Cultural Fees"><Input readOnly value="0" /></FormField>
                                              <FormField label="Administration Fees"><Input readOnly value="0" /></FormField>
                                              <FormField label="Safai Charges"><Input readOnly value="0" /></FormField>
-                                             <FormField label="Total Amount"><Input readOnly value="75020" className="font-bold" /></FormField>
+                                             <FormField label="Total Amount"><Input readOnly value="75020" className="font-bold border-2 border-primary" /></FormField>
                                         </div>
                                     </FormSection>
                                     
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                         <FormSection title="Institute/Applicant Details">
                                             <Textarea className="mb-4 text-xs" rows={3} defaultValue="In case of refund (after usage of hall) is paid through payorder, in that case name entered in application form will be printed on payorder, so please apply with the same name which is required to be printed on payorder."/>
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <FormField label="Applicant/Institute Name" required><Input /></FormField>
                                                 <FormField label="Address Line 1" required><Input /></FormField>
                                                 <FormField label="Address Line 2"><Input /></FormField>
@@ -280,9 +280,9 @@ export default function HallBookingPage() {
                                         <FormSection title="President Details">
                                              <div className="flex items-center space-x-2 mb-4">
                                                 <Checkbox id="same-as-applicant" />
-                                                <Label htmlFor="same-as-applicant">Same as Institute/Applicant Details</Label>
+                                                <Label htmlFor="same-as-applicant" className="font-normal">Same as Institute/Applicant Details</Label>
                                             </div>
-                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <FormField label="Applicant Name" required><Input /></FormField>
                                                 <FormField label="President Name"><Input /></FormField>
                                                 <FormField label="Address Line 1" required><Input /></FormField>
@@ -301,17 +301,17 @@ export default function HallBookingPage() {
                                         </FormSection>
                                     </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                          <FormSection title="Contract Details">
                                              <FormField label="Is given on Contract?">
                                                   <RadioGroup defaultValue="no" className="flex items-center space-x-4 pt-2">
                                                     <div className="flex items-center space-x-2">
                                                         <RadioGroupItem value="yes" id="contract-yes" />
-                                                        <Label htmlFor="contract-yes">Yes</Label>
+                                                        <Label htmlFor="contract-yes" className="font-normal">Yes</Label>
                                                     </div>
                                                     <div className="flex items-center space-x-2">
                                                         <RadioGroupItem value="no" id="contract-no" />
-                                                        <Label htmlFor="contract-no">No</Label>
+                                                        <Label htmlFor="contract-no" className="font-normal">No</Label>
                                                     </div>
                                                 </RadioGroup>
                                              </FormField>
@@ -326,11 +326,11 @@ export default function HallBookingPage() {
                                                   <RadioGroup defaultValue="no" className="flex items-center space-x-4 pt-2">
                                                     <div className="flex items-center space-x-2">
                                                         <RadioGroupItem value="yes" id="ac-yes" />
-                                                        <Label htmlFor="ac-yes">Yes</Label>
+                                                        <Label htmlFor="ac-yes" className="font-normal">Yes</Label>
                                                     </div>
                                                     <div className="flex items-center space-x-2">
                                                         <RadioGroupItem value="no" id="ac-no" />
-                                                        <Label htmlFor="ac-no">No</Label>
+                                                        <Label htmlFor="ac-no" className="font-normal">No</Label>
                                                     </div>
                                                 </RadioGroup>
                                               </FormField>
@@ -338,7 +338,7 @@ export default function HallBookingPage() {
                                     </div>
 
                                      <FormSection title="Stage Performance Details">
-                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <FormField label="Stage Perform Institute Name"><Input /></FormField>
                                             <FormField label="Drama Name"><Input /></FormField>
                                             <FormField label="Stage Perform Description">
@@ -347,19 +347,19 @@ export default function HallBookingPage() {
                                          </div>
                                      </FormSection>
 
-                                     <FormSection title="Cheque Details For Refund">
-                                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                     <FormSection title="Bank Details For Refund">
+                                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                               <FormField label="MICR Code"><Input /></FormField>
                                               <FormField label="IFSC Code" required><Input /></FormField>
-                                              <FormField label="Uiank Name"><Input /></FormField>
-                                              <FormField label="Uranch Name" required><Input /></FormField>
+                                              <FormField label="Bank Name" required><Input /></FormField>
+                                              <FormField label="Branch Name" required><Input /></FormField>
                                               <FormField label="Bank Account Holder Name" required><Input /></FormField>
                                               <FormField label="Bank Account No" required><Input /></FormField>
                                           </div>
                                      </FormSection>
 
-                                     <FormSection title="Details Of Person Using The Hall">
-                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                                     <FormSection title="Documents for Hall User">
+                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
                                              <FormField label="Name" required><Input /></FormField>
                                              <FormField label="Id Proof - Aadhar Card No./Pan Card No./Election Card No." required><Input /></FormField>
                                              <FormField label="Upload ID Proof Document"><Input type="file" /></FormField>
@@ -368,24 +368,24 @@ export default function HallBookingPage() {
                                      </FormSection>
                                      
                                      <FormSection title="Declaration / બાંહેધરી પત્રક">
-                                         <div className="flex items-start space-x-2">
+                                         <div className="flex items-start space-x-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                                              <Checkbox id="declaration-check" className="mt-1" />
-                                             <Label htmlFor="declaration-check" className="text-xs text-gray-600">
+                                             <Label htmlFor="declaration-check" className="text-sm text-gray-700 font-normal">
                                                 હું નીચે સહી કરનાર, મારા શ્રેષ્ઠ જ્ઞાન અને માન્યતા મુજબ જાહેર કરું છું કે ઉપરની વિગતો સાચી છે અને મેં અરજીપત્રકની તમામ શરતો વાંચી અને સ્વીકારી છે. જો કોઈ પણ માહિતી ખોટી જણાશે તો મારી અરજી રદ કરવામાં આવશે અને અમદાવાદ મ્યુનિસિપલ કોર્પોરેશન દ્વારા લેવાયેલ કોઈપણ નિર્ણય મને બંધનકર્તા રહેશે. <br/>
-                                                 <Link href="#" className="text-red-600 font-semibold">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
+                                                 <Link href="#" className="text-red-600 font-semibold hover:underline">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                              </Label>
                                          </div>
                                      </FormSection>
 
                                 </div>
+                                <div className="flex justify-end space-x-4 p-6 bg-secondary border-t">
+                                    <Button variant="outline">Save as Draft</Button>
+                                    <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
+                                    <Button variant="destructive">Close</Button>
+                                    <Button className="bg-green-600 hover:bg-green-700 text-white">Done</Button>
+                                </div>
                             </CardContent>
                         </Card>
-                        <div className="flex justify-end space-x-4">
-                            <Button variant="outline">Save as Draft</Button>
-                            <Button className="bg-green-600 hover:bg-green-700 text-white">Done</Button>
-                            <Button variant="outline" className="bg-yellow-500 text-white hover:bg-yellow-600">Reset</Button>
-                            <Button variant="outline" className="bg-red-600 text-white hover:bg-red-700">Close</Button>
-                        </div>
                     </main>
                 </div>
             </div>
@@ -402,3 +402,5 @@ export default function HallBookingPage() {
         </div>
     );
 }
+
+    
