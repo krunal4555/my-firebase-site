@@ -97,6 +97,10 @@ export default function HallBookingPage() {
         setActiveLink(href);
         router.push(href);
     };
+    
+    const handleDone = () => {
+        router.push('/booking-confirmation');
+    };
 
     return (
         <div className="min-h-screen flex flex-col bg-gray-100 font-sans">
@@ -416,7 +420,7 @@ export default function HallBookingPage() {
                                     <Button variant="outline">Save as Draft</Button>
                                     <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
                                     <Button variant="destructive">Close</Button>
-                                    <Button className="bg-green-600 hover:bg-green-700 text-white">Done</Button>
+                                    <Button className="bg-green-600 hover:bg-green-700 text-white" onClick={handleDone}>Done</Button>
                                 </div>
                             </CardContent>
                         </Card>
