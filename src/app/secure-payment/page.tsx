@@ -39,7 +39,7 @@ export default function SecurePaymentPage() {
                                 <Landmark className="w-6 h-6" />
                             </div>
                             <div>
-                                <h1 className="text-lg font-semibold">Ahmedabad</h1>
+                                <h1 className="text-lg font-semibold">Gandhinagar</h1>
                                 <p className="text-lg font-semibold -mt-1">municipal corporation</p>
                             </div>
                         </div>
