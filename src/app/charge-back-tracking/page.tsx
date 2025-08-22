@@ -80,7 +80,7 @@ export default function ChargeBackTrackingPage() {
                 <div className="container mx-auto px-4">
                     <div className="py-2 text-gray-600 text-sm hidden sm:block">Hall Booking System</div>
                     <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-primary text-primary-foreground -mx-4 px-4">
-                        <h1 className="text-xl font-bold mb-2 sm:mb-0">Hall Booking System</h1>
+                        <h1 className="text-xl font-bold mb-2 sm:mb-0">GMC Hall Booking</h1>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
                                 <UserCircle />
@@ -170,7 +170,7 @@ export default function ChargeBackTrackingPage() {
                                     </Popover>
                                 </FormField>
                                  <FormField label="Mobile No">
-                                    <Input value="7778984561" />
+                                    <Input defaultValue="7778984561" />
                                  </FormField>
                                  <FormField label="Email Id">
                                     <Input />

@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronUp, UserCircle, LogOut, CalendarIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -109,7 +109,7 @@ export default function HallBookingPage() {
                 <div className="container mx-auto px-4">
                     <div className="py-2 text-gray-600 text-sm hidden sm:block">Hall Booking System</div>
                     <div className="flex flex-col sm:flex-row justify-between items-center py-3 bg-primary text-primary-foreground -mx-4 px-4">
-                        <h1 className="text-xl font-bold mb-2 sm:mb-0">Hall Booking System</h1>
+                        <h1 className="text-xl font-bold mb-2 sm:mb-0">GMC Hall Booking</h1>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
                                 <UserCircle />
@@ -168,8 +168,7 @@ export default function HallBookingPage() {
                                     </RadioGroup>
                                 </div>
                             </CardHeader>
-                            <CardContent className="p-0">
-                                <div className="space-y-8 p-6">
+                             <CardContent className="p-6 space-y-8">
                                     <FormSection title="Hall Details">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <FormField label="Hall Category" required>
@@ -189,7 +188,7 @@ export default function HallBookingPage() {
                                                 </Select>
                                             </FormField>
                                             <FormField label="Area Name">
-                                                <Input value="Gandhinagar" readOnly/>
+                                                <Input defaultValue="Gandhinagar" readOnly/>
                                             </FormField>
                                             <div/>
                                             <FormField label="Booking From Date" required>
@@ -271,7 +270,7 @@ export default function HallBookingPage() {
                                                 </RadioGroup>
                                             </FormField>
                                             <FormField label="Professional Tax No.">
-                                                <Input value="123456" />
+                                                <Input defaultValue="123456" />
                                             </FormField>
                                             <div className="flex flex-col space-y-2">
                                                 <Label className="font-medium">Night Stay Required</Label>
@@ -285,14 +284,14 @@ export default function HallBookingPage() {
 
                                     <FormSection title="Payment & Fees Details">
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                                             <FormField label="Application Fees"><Input readOnly value="20" /></FormField>
-                                             <FormField label="Usage Fees"><Input readOnly value="75000" /></FormField>
-                                             <FormField label="Night Stay Fees"><Input readOnly value="0" /></FormField>
-                                             <FormField label="Deposit"><Input readOnly value="50000" /></FormField>
-                                             <FormField label="Garba / Musical / Cultural Fees"><Input readOnly value="0" /></FormField>
-                                             <FormField label="Administration Fees"><Input readOnly value="0" /></FormField>
-                                             <FormField label="Safai Charges"><Input readOnly value="0" /></FormField>
-                                             <FormField label="Total Amount"><Input readOnly value="75020" className="font-bold border-2 border-primary" /></FormField>
+                                             <FormField label="Application Fees"><Input readOnly defaultValue="20" /></FormField>
+                                             <FormField label="Usage Fees"><Input readOnly defaultValue="75000" /></FormField>
+                                             <FormField label="Night Stay Fees"><Input readOnly defaultValue="0" /></FormField>
+                                             <FormField label="Deposit"><Input readOnly defaultValue="50000" /></FormField>
+                                             <FormField label="Garba / Musical / Cultural Fees"><Input readOnly defaultValue="0" /></FormField>
+                                             <FormField label="Administration Fees"><Input readOnly defaultValue="0" /></FormField>
+                                             <FormField label="Safai Charges"><Input readOnly defaultValue="0" /></FormField>
+                                             <FormField label="Total Amount"><Input readOnly defaultValue="75020" className="font-bold border-2 border-primary" /></FormField>
                                         </div>
                                     </FormSection>
                                     
@@ -414,14 +413,12 @@ export default function HallBookingPage() {
                                              <Link href="#" className="text-red-600 font-semibold hover:underline ml-7 text-sm">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                          </div>
                                      </FormSection>
-
-                                </div>
-                                <div className="flex justify-end space-x-4 p-6 bg-secondary border-t">
+                                <CardFooter className="flex justify-end space-x-4 p-6 bg-gray-50 border-t">
                                     <Button variant="outline">Save as Draft</Button>
                                     <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
                                     <Button variant="destructive">Close</Button>
                                     <Button className="bg-green-600 hover:bg-green-700 text-white" onClick={handleDone}>Done</Button>
-                                </div>
+                                </CardFooter>
                             </CardContent>
                         </Card>
                     </main>
@@ -440,5 +437,3 @@ export default function HallBookingPage() {
         </div>
     );
 }
-
-    
