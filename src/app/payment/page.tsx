@@ -21,8 +21,7 @@ export default function PaymentPage() {
     const router = useRouter();
 
     const handleConfirmPayment = () => {
-        alert("Redirecting to payment gateway...");
-        // In a real app, you would redirect to the payment gateway URL
+        router.push('/secure-payment');
     };
 
     return (
