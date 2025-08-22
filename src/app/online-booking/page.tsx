@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from '@/hooks/use-toast';
-import { KeyRound, RefreshCw, Send } from 'lucide-react';
+import { KeyRound, RefreshCw, Send, FileText } from 'lucide-react';
 
 const Captcha = () => {
     const [captcha, setCaptcha] = useState(generateCaptcha());
@@ -23,7 +23,7 @@ const Captcha = () => {
                 {captcha}
             </div>
             <Button type="button" variant="outline" size="icon" onClick={() => setCaptcha(generateCaptcha())}>
-                <RefreshCw />
+                <RefreshCw className="w-5 h-5"/>
             </Button>
         </div>
     );
@@ -87,16 +87,20 @@ export default function OnlineBookingPage() {
       <Card className="w-full max-w-lg shadow-2xl">
         {step === 'details' ? (
           <form onSubmit={handleSendOtp}>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl text-center">Hall Booking Application</CardTitle>
+            <CardHeader className="text-center">
+              <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
+                  <FileText className="w-8 h-8 text-primary" />
+              </div>
+              <CardTitle className="font-headline text-2xl">Hall Booking Application</CardTitle>
+              <CardDescription>Enter your details to start the booking process.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 px-8">
               <div className="space-y-2">
-                <Label htmlFor="name">Applicant Name *</Label>
+                <Label htmlFor="name">Applicant Name <span className="text-red-500">*</span></Label>
                 <Input id="name" value={formData.name} onChange={handleChange} required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="mobile">Applicant Mobile No. *</Label>
+                <Label htmlFor="mobile">Applicant Mobile No. <span className="text-red-500">*</span></Label>
                 <Input id="mobile" type="tel" value={formData.mobile} onChange={(e) => setFormData(p => ({...p, mobile: e.target.value.replace(/\D/g, '').slice(0, 10)}))} required />
               </div>
               <div className="space-y-2">
@@ -104,14 +108,14 @@ export default function OnlineBookingPage() {
                 <Input id="email" type="email" value={formData.email} onChange={handleChange} />
               </div>
               <div className="space-y-2">
-                 <Label htmlFor="captcha">Enter Captcha</Label>
+                 <Label htmlFor="captcha">Enter Captcha <span className="text-red-500">*</span></Label>
                  <div className="flex items-center gap-4">
                     <Input id="captcha" value={formData.captcha} onChange={handleChange} required />
                     <Captcha />
                  </div>
               </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="p-8">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Sending..." : "Send OTP"}
                 <Send />
@@ -120,11 +124,14 @@ export default function OnlineBookingPage() {
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp}>
-            <CardHeader>
+            <CardHeader className="text-center">
+               <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
+                  <KeyRound className="w-8 h-8 text-primary" />
+              </div>
               <CardTitle className="font-headline text-2xl">Verify OTP</CardTitle>
               <CardDescription>Enter the 6-digit OTP sent to +91 {formData.mobile}.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-8">
               <div className="space-y-2">
                 <Label htmlFor="otp">One-Time Password</Label>
                 <Input 
@@ -137,7 +144,7 @@ export default function OnlineBookingPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col gap-4">
+            <CardFooter className="flex flex-col gap-4 p-8">
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? "Verifying..." : "Verify & Submit"}
                 <KeyRound />
