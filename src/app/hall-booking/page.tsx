@@ -149,13 +149,13 @@ export default function HallBookingPage() {
                     {/* Content Area */}
                     <main className="w-full md:w-3/4 space-y-8">
                         <Card className="overflow-hidden">
-                            <CardHeader className="bg-primary/10 flex flex-row items-center justify-between p-6">
+                             <CardHeader className="bg-primary/10 flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-6 gap-4">
                                 <div>
                                     <CardTitle className="text-2xl font-headline text-primary">Hall Booking</CardTitle>
-                                    <CardDescription className="text-red-600 font-semibold mt-1">Draw Registration is Open For Month & Year 03-2026</CardDescription>
+                                    <CardDescription className="text-red-600 font-semibold mt-1">Draw Registration is Open For Month &amp; Year 03-2026</CardDescription>
                                 </div>
                                 <div className="flex items-center space-x-4">
-                                     <Label className="font-semibold">Registration Type <span className="text-red-500">*</span></Label>
+                                     <Label className="font-semibold shrink-0">Reg. Type <span className="text-red-500">*</span></Label>
                                     <RadioGroup defaultValue="normal" className="flex items-center">
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="normal" id="normal" />
@@ -210,7 +210,7 @@ export default function HallBookingPage() {
                                                         mode="single"
                                                         selected={fromDate}
                                                         onSelect={setFromDate}
-                                                        disabled={(date) => date < new Date() || date > new Date("2030-01-01")}
+                                                        disabled={(date) => date < new Date(new Date().setHours(0,0,0,0)) || date > new Date("2030-01-01")}
                                                         initialFocus
                                                         />
                                                     </PopoverContent>
@@ -235,7 +235,7 @@ export default function HallBookingPage() {
                                                         mode="single"
                                                         selected={toDate}
                                                         onSelect={setToDate}
-                                                        disabled={(date) => date < new Date() || date > new Date("2030-01-01")}
+                                                        disabled={(date) => date < new Date(new Date().setHours(0,0,0,0)) || date > new Date("2030-01-01")}
                                                         initialFocus
                                                         />
                                                     </PopoverContent>
@@ -274,7 +274,7 @@ export default function HallBookingPage() {
                                             </FormField>
                                             <div className="flex flex-col space-y-2">
                                                 <Label className="font-medium">Night Stay Required</Label>
-                                                <div className="flex items-center space-x-4">
+                                                <div className="flex items-center space-x-4 pt-2">
                                                     <Checkbox id="night-stay" />
                                                     <Label htmlFor="night-stay" className="font-normal">Garba / Musical / Cultural</Label>
                                                 </div>
@@ -282,8 +282,8 @@ export default function HallBookingPage() {
                                         </div>
                                     </FormSection>
 
-                                    <FormSection title="Payment & Fees Details">
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                    <FormSection title="Payment &amp; Fees Details">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
                                              <FormField label="Application Fees"><Input readOnly defaultValue="20" /></FormField>
                                              <FormField label="Usage Fees"><Input readOnly defaultValue="75000" /></FormField>
                                              <FormField label="Night Stay Fees"><Input readOnly defaultValue="0" /></FormField>
@@ -295,7 +295,7 @@ export default function HallBookingPage() {
                                         </div>
                                     </FormSection>
                                     
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                                         <FormSection title="Institute/Applicant Details">
                                             <Textarea className="mb-4 text-xs" rows={3} defaultValue="In case of refund (after usage of hall) is paid through payorder, in that case name entered in application form will be printed on payorder, so please apply with the same name which is required to be printed on payorder."/>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -413,13 +413,13 @@ export default function HallBookingPage() {
                                              <Link href="#" className="text-red-600 font-semibold hover:underline ml-7 text-sm">GMC હોલના અન્ય નિયમો CLICK HERE</Link>
                                          </div>
                                      </FormSection>
-                                <CardFooter className="flex justify-end space-x-4 p-6 bg-gray-50 border-t">
-                                    <Button variant="outline">Save as Draft</Button>
-                                    <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">Reset</Button>
-                                    <Button variant="destructive">Close</Button>
-                                    <Button className="bg-green-600 hover:bg-green-700 text-white" onClick={handleDone}>Done</Button>
+                                </CardContent>
+                                <CardFooter className="flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-4 p-6 bg-gray-50 border-t">
+                                    <Button variant="outline" className="w-full sm:w-auto">Save as Draft</Button>
+                                    <Button className="bg-yellow-500 hover:bg-yellow-600 text-white w-full sm:w-auto">Reset</Button>
+                                    <Button variant="destructive" className="w-full sm:w-auto">Close</Button>
+                                    <Button className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto" onClick={handleDone}>Done</Button>
                                 </CardFooter>
-                            </CardContent>
                         </Card>
                     </main>
                 </div>
