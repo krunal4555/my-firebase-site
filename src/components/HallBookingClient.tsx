@@ -8,11 +8,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from './ui/button';
 import { addMonths, subMonths, format, set } from 'date-fns';
-import { Search } from 'lucide-react';
+import { Search, Flag } from 'lucide-react';
 import HallCalendar from './HallCalendar';
 
 const currentYear = new Date().getFullYear();
-const years = Array.from({ length: 5 }, (_, i) => (currentYear + i).toString());
+const years = Array.from({ length: 2 }, (_, i) => (currentYear + i).toString());
 const months = Array.from({ length: 12 }, (_, i) => ({ value: (i + 1).toString(), label: format(new Date(currentYear, i), 'MMMM') }));
 
 const LegendItem = ({ colorClass, label }: { colorClass: string; label: string }) => (
@@ -21,6 +21,14 @@ const LegendItem = ({ colorClass, label }: { colorClass: string; label: string }
         <span className="text-sm text-muted-foreground">{label}</span>
     </div>
 );
+
+const IndianFlag = () => (
+    <div className="flex items-center gap-1">
+        <div className="w-4 h-[5px] bg-[#FF9933]"></div>
+        <div className="w-4 h-[5px] bg-white"></div>
+        <div className="w-4 h-[5px] bg-[#138808]"></div>
+    </div>
+)
 
 export default function HallBookingClient() {
   const [showCalendar, setShowCalendar] = useState(false);
@@ -130,12 +138,18 @@ export default function HallBookingClient() {
       {showCalendar && selectedHall && (
         <Card>
             <CardContent className="p-4 space-y-4">
-                 <div className="border rounded-lg p-2 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+                 <div className="border rounded-lg p-2 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 relative">
+                    <div className="absolute left-2 top-1/2 -translate-y-1/2">
+                        <Flag className="w-5 h-5 text-orange-500"/>
+                    </div>
                     <LegendItem colorClass="bg-green-500" label="All Slots Available" />
                     <LegendItem colorClass="bg-yellow-400" label="Filling Fast" />
                     <LegendItem colorClass="bg-red-600" label="Booked" />
                     <LegendItem colorClass="bg-gray-400" label="Blocked" />
                     <LegendItem colorClass="bg-gray-200" label="Past Date" />
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                        <Flag className="w-5 h-5 text-green-700"/>
+                    </div>
                  </div>
                  <HallCalendar 
                     hall={selectedHall}

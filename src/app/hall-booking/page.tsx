@@ -173,7 +173,7 @@ export default function HallBookingPage() {
                                                         )}
                                                         >
                                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                                        {fromDate ? format(fromDate, "PPP") : <span>Pick a date</span>}
+                                                        {fromDate ? format(fromDate, "dd-MM-yyyy") : <span>Pick a date</span>}
                                                         </Button>
                                                     </PopoverTrigger>
                                                     <PopoverContent className="w-auto p-0">
@@ -197,7 +197,7 @@ export default function HallBookingPage() {
                                                         )}
                                                         >
                                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                                        {toDate ? format(toDate, "PPP") : <span>Pick a date</span>}
+                                                        {toDate ? format(toDate, "dd-MM-yyyy") : <span>Pick a date</span>}
                                                         </Button>
                                                     </PopoverTrigger>
                                                     <PopoverContent className="w-auto p-0">

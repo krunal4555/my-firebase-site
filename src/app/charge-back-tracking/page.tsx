@@ -132,7 +132,7 @@ export default function ChargeBackTrackingPage() {
                                             )}
                                             >
                                             <CalendarIcon className="mr-2 h-4 w-4" />
-                                            {dateFrom ? format(dateFrom, "PPP") : <span>Pick a date</span>}
+                                            {dateFrom ? format(dateFrom, "dd-MM-yyyy") : <span>Pick a date</span>}
                                             </Button>
                                         </PopoverTrigger>
                                         <PopoverContent className="w-auto p-0">
@@ -156,7 +156,7 @@ export default function ChargeBackTrackingPage() {
                                             )}
                                             >
                                             <CalendarIcon className="mr-2 h-4 w-4" />
-                                            {dateTo ? format(dateTo, "PPP") : <span>Pick a date</span>}
+                                            {dateTo ? format(dateTo, "dd-MM-yyyy") : <span>Pick a date</span>}
                                             </Button>
                                         </PopoverTrigger>
                                         <PopoverContent className="w-auto p-0">
