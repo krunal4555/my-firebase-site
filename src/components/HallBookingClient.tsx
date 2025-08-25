@@ -22,14 +22,6 @@ const LegendItem = ({ colorClass, label }: { colorClass: string; label: string }
     </div>
 );
 
-const IndianFlag = () => (
-    <div className="flex items-center gap-1">
-        <div className="w-4 h-[5px] bg-[#FF9933]"></div>
-        <div className="w-4 h-[5px] bg-white"></div>
-        <div className="w-4 h-[5px] bg-[#138808]"></div>
-    </div>
-)
-
 export default function HallBookingClient() {
   const [showCalendar, setShowCalendar] = useState(false);
 
@@ -129,7 +121,7 @@ export default function HallBookingClient() {
             </Select>
           </div>
           <Button onClick={handleSearch} className="w-full">
-            <Search />
+            <Search className="mr-2 h-4 w-4" />
             Search
           </Button>
         </CardContent>
@@ -139,17 +131,11 @@ export default function HallBookingClient() {
         <Card>
             <CardContent className="p-2 sm:p-4 space-y-4">
                  <div className="border rounded-lg p-2 flex flex-wrap justify-center items-center gap-x-4 sm:gap-x-6 gap-y-2 relative">
-                    <div className="absolute left-2 top-1/2 -translate-y-1/2 hidden sm:block">
-                        <Flag className="w-5 h-5 text-orange-500"/>
-                    </div>
                     <LegendItem colorClass="bg-green-500" label="Available" />
                     <LegendItem colorClass="bg-yellow-400" label="Pending" />
                     <LegendItem colorClass="bg-red-600" label="Booked" />
-                    <LegendItem colorClass="bg-gray-400" label="Blocked" />
-                    <LegendItem colorClass="bg-gray-200" label="Past Date" />
-                    <div className="absolute right-2 top-1/2 -translate-y-1/2 hidden sm:block">
-                        <Flag className="w-5 h-5 text-green-700"/>
-                    </div>
+                    <LegendItem colorClass="bg-gray-600" label="Blocked" />
+                    <LegendItem colorClass="bg-gray-300" label="Past Date" />
                  </div>
                  <HallCalendar 
                     hall={selectedHall}

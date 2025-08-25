@@ -1,7 +1,7 @@
 
 "use client";
 
-import { bookings as mockBookings, type Hall, type Booking } from '@/lib/halls';
+import { bookings as mockBookings, type Hall } from '@/lib/halls';
 import { Button } from './ui/button';
 import { format, getDaysInMonth, startOfMonth, getDay, isBefore, startOfDay, addDays, startOfWeek, endOfMonth, endOfWeek } from 'date-fns';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -29,16 +29,16 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
     const dayBooking = mockBookings.find(b => b.hallId === hall.id && b.date === dayString);
     const isPast = isBefore(day, today);
 
-    if (isPast) return { className: 'bg-gray-200 text-gray-400', isDisabled: true };
+    if (isPast) return { className: 'bg-gray-300 text-gray-500 cursor-not-allowed', isDisabled: true };
     if (!dayBooking) return { className: 'bg-green-500 text-white', isDisabled: false };
     
     switch (dayBooking.status) {
         case 'Booked':
-            return { className: 'bg-red-600 text-white font-bold', isDisabled: true };
+            return { className: 'bg-red-600 text-white', isDisabled: true };
         case 'Pending':
-            return { className: 'bg-yellow-400 text-white font-bold', isDisabled: false };
+            return { className: 'bg-yellow-400 text-white', isDisabled: false };
         case 'Blocked':
-            return { className: 'bg-gray-400 text-white line-through', isDisabled: true };
+            return { className: 'bg-gray-600 text-white', isDisabled: true };
         default:
             return { className: 'bg-green-500 text-white', isDisabled: false };
     }
@@ -75,7 +75,7 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
                     <div
                       key={index}
                       className={cn(
-                        'flex items-center justify-center h-16 text-center rounded-lg transition-all duration-200 ease-in-out transform',
+                        'flex items-center justify-center h-16 text-center rounded-lg transition-all duration-200 ease-in-out transform font-bold',
                          className,
                          !isDisabled && 'cursor-pointer hover:scale-105 hover:shadow-lg',
                          'text-lg'
