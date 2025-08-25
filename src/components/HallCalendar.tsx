@@ -29,18 +29,18 @@ export default function HallCalendar({ hall, currentDate, onMonthChange, onDateC
     const dayBooking = mockBookings.find(b => b.hallId === hall.id && b.date === dayString);
     const isPast = isBefore(day, today);
 
-    if (isPast) return { className: 'bg-gray-100 text-gray-400', isDisabled: true };
-    if (!dayBooking) return { className: 'bg-green-100 text-green-800 border border-green-200', isDisabled: false };
+    if (isPast) return { className: 'bg-gray-200 text-gray-400', isDisabled: true };
+    if (!dayBooking) return { className: 'bg-green-500 text-white', isDisabled: false };
     
     switch (dayBooking.status) {
         case 'Booked':
-            return { className: 'bg-red-500 text-white font-bold', isDisabled: true };
+            return { className: 'bg-red-600 text-white font-bold', isDisabled: true };
         case 'Pending':
-            return { className: 'bg-yellow-400 text-yellow-900 font-bold', isDisabled: false };
+            return { className: 'bg-yellow-400 text-white font-bold', isDisabled: false };
         case 'Blocked':
             return { className: 'bg-gray-400 text-white line-through', isDisabled: true };
         default:
-            return { className: 'bg-green-100 text-green-800', isDisabled: false };
+            return { className: 'bg-green-500 text-white', isDisabled: false };
     }
   };
 
